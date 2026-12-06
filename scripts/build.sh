@@ -14,3 +14,13 @@ find "$tmp" -name '*.md' -print0 | xargs -0 perl -pi -e 's/\{%\s*embed\s+url="([
 
 rm -rf "$root/_book"
 "$root/node_modules/.bin/honkit" build "$tmp" "$root/_book"
+
+# Replace HonKit's built-in search with Pagefind: index only the page content
+# (not the sidebar), inject the search UI into every page, then build the index.
+export PF_UI="$root/scripts/search.html"
+find "$root/_book" -name '*.html' -print0 | xargs -0 perl -pi -e '
+  BEGIN { local $/; open F, "<", "$ENV{PF_UI}" or die; $ui = <F>; close F }
+  s/<section class="normal markdown-section"/<section class="normal markdown-section" data-pagefind-body/;
+  s/<\/body>/$ui<\/body>/;
+' 
+"$root/node_modules/.bin/pagefind" --site "$root/_book" --quiet

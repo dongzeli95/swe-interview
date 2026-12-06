@@ -1,0 +1,30 @@
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+<style>
+#pf-btn{position:fixed;top:10px;right:16px;z-index:50;padding:7px 14px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#333;font:14px sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+#pf-btn kbd{margin-left:8px;padding:1px 6px;border:1px solid #ddd;border-radius:4px;font-size:12px;color:#777}
+#pf-overlay{display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);padding:8vh 16px}
+#pf-overlay.open{display:block}
+#pf-box{max-width:720px;max-height:80vh;margin:0 auto;overflow:auto;background:#fff;border-radius:12px;padding:20px}
+.book-header .search-box,#book-search-input{display:none!important}
+</style>
+<button id="pf-btn" type="button">Search<kbd>⌘K</kbd></button>
+<div id="pf-overlay"><div id="pf-box"><div id="pf-ui"></div></div></div>
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>
+(function(){
+  var o=document.getElementById('pf-overlay'),ready=false;
+  function open(){
+    o.classList.add('open');
+    if(!ready){new PagefindUI({element:'#pf-ui',showSubResults:true,autofocus:true,resetStyles:false});ready=true;}
+    setTimeout(function(){var i=o.querySelector('input');if(i)i.focus();},50);
+  }
+  function close(){o.classList.remove('open');}
+  document.getElementById('pf-btn').onclick=open;
+  o.onclick=function(e){if(e.target===o)close();};
+  document.addEventListener('keydown',function(e){
+    if((e.metaKey||e.ctrlKey)&&e.key==='k'){e.preventDefault();o.classList.contains('open')?close():open();}
+    else if(e.key==='Escape')close();
+    else if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();open();}
+  });
+})();
+</script>
