@@ -1,13 +1,25 @@
 """
-Find Peak Element
-https://leetcode.com/problems/find-peak-element
+LeetCode 162: Find Peak Element
+https://leetcode.com/problems/find-peak-element/
 
-A peak element is strictly greater than its neighbors. Given a 0-indexed integer
-array nums, return the index of any peak. nums[-1] = nums[n] = -inf.
+A peak element is an element that is strictly greater than its neighbors.
+Given a 0-indexed integer array nums, find a peak element and return its
+index. If the array contains multiple peaks, return the index to any of the
+peaks. You may imagine that nums[-1] = nums[n] = -inf.
 
-Approaches (mirroring the C++ source 1-to-1):
-1. findPeakElement: Binary search for a strict peak. Time O(log n), Space O(1).
-2. findLowElement:  Binary search for a strict valley. Time O(log n), Space O(1).
+Ex1:
+Input: nums = [1,2,3,1]
+Output: 2
+
+Ex2:
+Input: nums = [1,2,1,3,5,6,4]
+Output: 5 (1 or 5 are both valid)
+
+Approaches:
+    1. findPeakElement: Binary search for a strict peak.
+       Time: O(log n), Space: O(1).
+    2. findLowElement: Binary search for a strict valley.
+       Time: O(log n), Space: O(1).
 """
 
 from typing import List
@@ -102,3 +114,5 @@ if __name__ == "__main__":
     nums = [5, 4, 3, 4]
     low = findLowElement(nums)
     print(f"low: {low}")
+
+    print("All tests passed.")

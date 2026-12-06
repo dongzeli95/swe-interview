@@ -1,14 +1,26 @@
 """
-Greatest Common Divisor of Strings
-https://leetcode.com/problems/greatest-common-divisor-of-strings
+LeetCode 1071: Greatest Common Divisor of Strings
+https://leetcode.com/problems/greatest-common-divisor-of-strings/
+
+For two strings s and t, we say "t divides s" if and only if s = t + t + ... + t
+(t concatenated with itself one or more times). Given two strings str1 and
+str2, return the largest string x such that x divides both str1 and str2.
+
+Ex1:
+Input: str1 = "ABCABC", str2 = "ABC"
+Output: "ABC"
+
+Ex2:
+Input: str1 = "LEET", str2 = "CODE"
+Output: ""
 
 Approaches:
-1. gcd_of_strings: Try every candidate prefix of the shorter string from longest
-   to shortest and verify it divides both strings.
-   Time: O(min(m, n) * (m + n)), Space: O(min(m, n)).
-2. gcd_of_strings_with_math: If str1 + str2 == str2 + str1, then the answer is
-   the prefix of str1 with length gcd(len(str1), len(str2)); otherwise "".
-   Time: O(m + n), Space: O(m + n).
+    1. gcd_of_strings: Try every candidate prefix of the shorter string from
+       longest to shortest and verify it divides both strings.
+       Time: O(min(m, n) * (m + n)), Space: O(min(m, n)).
+    2. gcd_of_strings_with_math: If str1 + str2 == str2 + str1, the answer is
+       the prefix of str1 with length gcd(len(str1), len(str2)); otherwise "".
+       Time: O(m + n), Space: O(m + n).
 """
 
 from math import gcd
@@ -70,3 +82,4 @@ if __name__ == "__main__":
     str2 = "TAUXXTAUXXTAUXXTAUXXTAUXXTAUXXTAUXXTAUXXTAUXX"
     assert gcd_of_strings(str1, str2) == "TAUXX"
     assert gcd_of_strings_with_math(str1, str2) == "TAUXX"
+    print("All tests passed.")

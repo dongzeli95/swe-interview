@@ -1,14 +1,26 @@
 """
-Letter Combinations of a Phone Number
-https://leetcode.com/problems/letter-combinations-of-a-phone-number
+LeetCode 17: Letter Combinations of a Phone Number
+https://leetcode.com/problems/letter-combinations-of-a-phone-number/
 
 Given a string containing digits from 2-9 inclusive, return all possible letter
-combinations that the number could represent.
+combinations that the number could represent (phone keypad mapping).
+
+Ex1:
+Input: digits = "23"
+Output: ["ad","ae","af","bd","be","bf","cd","ce","cf"]
+
+Ex2:
+Input: digits = ""
+Output: []
+
+Ex3:
+Input: digits = "2"
+Output: ["a","b","c"]
 
 Approaches:
-    1. letter_combination (DFS / backtracking)
+    1. letter_combination (DFS / backtracking).
        Time: O(4^n), Space: O(n) call stack (result excluded).
-    2. letter_combination_bfs (BFS / iterative build-up)
+    2. letter_combination_bfs (BFS / iterative build-up).
        Time: O(4^n), Space: O(4^n).
 """
 
@@ -88,3 +100,4 @@ if __name__ == "__main__":
     assert res == expected
     res = letter_combination_bfs("2")
     assert res == expected
+    print("All tests passed.")

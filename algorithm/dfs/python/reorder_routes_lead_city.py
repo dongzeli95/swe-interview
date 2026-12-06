@@ -1,11 +1,27 @@
 """
-Reorder Routes to Make All Paths Lead to the City Zero
-https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero
+LeetCode 1466: Reorder Routes to Make All Paths Lead to the City Zero
+https://leetcode.com/problems/reorder-routes-to-make-all-paths-lead-to-the-city-zero/
+
+There are n cities (0..n-1) and n-1 directed roads forming a tree when directions
+are ignored; connections[i] = [ai, bi] is a road from ai to bi. Reorient the
+minimum number of roads so every city can reach city 0. Return that minimum.
+
+Ex1:
+Input: n = 6, connections = [[0,1],[1,3],[2,3],[4,0],[4,5]]
+Output: 3
+
+Ex2:
+Input: n = 5, connections = [[1,0],[1,2],[3,2],[3,4]]
+Output: 2
+
+Ex3:
+Input: n = 3, connections = [[1,0],[2,0]]
+Output: 0
 
 Approaches:
-1. DFS from city 0 on an undirected graph where each edge carries a weight
-   (1 if it points away from 0 in the original direction, 0 otherwise).
-   Sum the weights of edges traversed from 0. Time O(N), Space O(N).
+    1. DFS from city 0 on an undirected graph where each edge carries a weight
+       (1 if it points away from 0 in the original direction, 0 otherwise).
+       Sum the weights of edges traversed from 0. Time: O(N), Space: O(N).
 """
 
 from collections import defaultdict

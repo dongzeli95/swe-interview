@@ -1,6 +1,21 @@
 """
-Delete the Middle Node of a Linked List
-https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list
+LeetCode 2095: Delete the Middle Node of a Linked List
+https://leetcode.com/problems/delete-the-middle-node-of-a-linked-list/
+
+Given the head of a linked list, delete the middle node and return the head.
+The middle node of a list of size n is the floor(n / 2)-th node (0-indexed).
+
+Ex1:
+Input: head = [1,3,4,7,1,2,6]
+Output: [1,3,4,1,2,6]
+
+Ex2:
+Input: head = [1,2,3,4]
+Output: [1,2,4]
+
+Ex3:
+Input: head = [2,1]
+Output: [2]
 
 Approaches:
     1. deleteMiddle - Slow/fast pointer with length count adjustment. Time: O(n), Space: O(1).
@@ -92,3 +107,4 @@ if __name__ == "__main__":
     head3 = createLinkedList(nums3)
     result3 = deleteMiddle(head3)
     assert compareLinkedLists(result3, createLinkedList(expected3))
+    print("All tests passed.")

@@ -1,7 +1,15 @@
 """
-LFU Cache - https://leetcode.com/problems/lfu-cache/
+LeetCode 460: LFU Cache
+https://leetcode.com/problems/lfu-cache/
 
-Design a Least Frequently Used (LFU) cache with O(1) get and put.
+Design a Least Frequently Used (LFU) cache with O(1) get and put. When the
+capacity is exceeded, evict the least frequently used key (least recently used
+on ties).
+
+Ex1:
+Input: ["LFUCache","put","put","get","put","get","get","put","get","get","get"]
+       [[2],[1,1],[2,2],[1],[3,3],[2],[3],[4,4],[1],[3],[4]]
+Output: [null,null,null,1,null,-1,3,null,-1,3,4]
 
 Approaches:
   1. LFUCache: HashMap {key -> node} + HashMap {freq -> doubly linked list of nodes}.
@@ -107,3 +115,4 @@ if __name__ == "__main__":
     assert lfu.get(4) == 4
 
     print("All assertions passed.")
+    print("All tests passed.")

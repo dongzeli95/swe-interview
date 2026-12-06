@@ -1,18 +1,24 @@
 """
-Minimum Knight Moves
+LeetCode 1197: Minimum Knight Moves
 https://leetcode.com/problems/minimum-knight-moves/
 
 On an infinite chess board with a knight starting at (0, 0), return the minimum
 number of steps needed to reach the square (x, y).
 
-Approaches:
-    1. minKnightMoves            - Standard BFS from origin.
-       Time:  O(max(|x|, |y|)^2)
-       Space: O(max(|x|, |y|)^2)
+Ex1:
+Input: x = 2, y = 1
+Output: 1
 
-    2. minKnightMovesBidirectional - Bi-directional BFS from both origin and target.
-       Time:  O(max(|x|, |y|)^2) but with a much smaller constant factor.
-       Space: O(max(|x|, |y|)^2)
+Ex2:
+Input: x = 5, y = 5
+Output: 4
+
+Approaches:
+    1. minKnightMoves: standard BFS from origin.
+       Time: O(max(|x|, |y|)^2), Space: O(max(|x|, |y|)^2).
+    2. minKnightMovesBidirectional: bi-directional BFS from origin and target.
+       Time: O(max(|x|, |y|)^2) with a much smaller constant factor.
+       Space: O(max(|x|, |y|)^2).
 """
 
 from collections import deque

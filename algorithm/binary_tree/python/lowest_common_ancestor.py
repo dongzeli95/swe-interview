@@ -1,8 +1,19 @@
 """
-Lowest Common Ancestor of a Binary Tree (LeetCode 236) and LCA III (LeetCode 1650).
+LeetCode 236: Lowest Common Ancestor of a Binary Tree
+https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/
+(Also LeetCode 1650: LCA III, https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-iii/)
 
-https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree
-https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree-iii/
+Given a binary tree, find the lowest common ancestor (LCA) of two given nodes
+p and q: the lowest node that has both p and q as descendants (a node may be a
+descendant of itself). In LCA III each node also has a parent pointer.
+
+Ex1:
+Input: root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 1
+Output: 3
+
+Ex2:
+Input: root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 4
+Output: 5
 
 Approaches:
     1. lowestCommonAncestor (dfs with mutable result holder)
@@ -149,3 +160,4 @@ if __name__ == "__main__":
     root3 = TreeNode(1)
     root3.left = TreeNode(2)
     assert lowestCommonAncestor(root3, root3, root3.left).val == 1
+    print("All tests passed.")

@@ -1,9 +1,25 @@
 """
-Dota2 Senate — https://leetcode.com/problems/dota2-senate
+LeetCode 649: Dota2 Senate
+https://leetcode.com/problems/dota2-senate/
+
+In the Dota2 senate there are two parties: Radiant ('R') and Dire ('D'). Round
+by round, each senator in order may ban another senator's right or announce
+victory if all remaining senators with rights are from the same party. Given
+a string senate, return "Radiant" or "Dire", the party that will announce
+victory, assuming each senator plays optimally.
+
+Ex1:
+Input: senate = "RD"
+Output: "Radiant"
+
+Ex2:
+Input: senate = "RDD"
+Output: "Dire"
 
 Approaches:
-1. predictPartyVictory: Greedy with a single queue and "floating ban" counters.
-   Time O(n), Space O(n) — each senator is processed at most twice on the queue.
+    1. predictPartyVictory: Greedy with a single queue and "floating ban"
+       counters. Time: O(n), Space: O(n) -- each senator is processed at most
+       twice on the queue.
 """
 
 from collections import deque
@@ -54,10 +70,7 @@ def predictPartyVictory(senate: str) -> str:
 
 
 if __name__ == "__main__":
-    senate1 = "RD"
-    senate2 = "RDD"
-    senate3 = "DDRRR"
-
-    assert predictPartyVictory(senate1) == "Radiant"
-    assert predictPartyVictory(senate2) == "Dire"
-    assert predictPartyVictory(senate3) == "Dire"
+    assert predictPartyVictory("RD") == "Radiant"
+    assert predictPartyVictory("RDD") == "Dire"
+    assert predictPartyVictory("DDRRR") == "Dire"
+    print("All tests passed.")

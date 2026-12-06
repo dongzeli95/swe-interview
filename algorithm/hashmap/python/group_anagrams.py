@@ -1,15 +1,23 @@
 """
 Group Anagrams
-https://www.techiedelight.com/group-anagrams-together-given-list-words/
+https://leetcode.com/problems/group-anagrams/
 
-Given a list of words, efficiently group all anagrams.
+Given a list of words, efficiently group all anagrams together. Groups and the
+words inside them may be returned in any order.
+
+Ex1:
+Input: ["CARS", "REPAID", "DUES", "NOSE", "ARCS", "PAIRED", "USED", "ONES"]
+Output: [["CARS","ARCS"], ["REPAID","PAIRED"], ["DUES","USED"], ["NOSE","ONES"]]
+
+Ex2:
+Input: [""]
+Output: [[""]]
 
 Approaches:
-1. Hash by character-count signature (encoded string of char + count for a-z, A-Z).
-   Time: O(N * K) where N = number of words, K = max word length.
-   Space: O(N * K) for the hash map storing all words grouped by signature.
+    1. Hash by character-count signature (encoded string of char + count for
+       a-z, A-Z). Time: O(N * K) where N = number of words, K = max word
+       length. Space: O(N * K) for the hash map storing words by signature.
 """
-
 from collections import defaultdict
 from typing import List
 
@@ -64,14 +72,7 @@ if __name__ == "__main__":
     ]
 
     result = groupAnagrams(input_words)
-
-    # Sort the result and expected_output to compare them
-    result_sorted = sorted([sorted(g) for g in result])
-    expected_sorted = sorted([sorted(g) for g in expected_output])
-
-    for group in result:
-        print(" ".join(group))
-
-    assert result_sorted == expected_sorted
-
-    print("Test passed!")
+    assert sorted(sorted(g) for g in result) == sorted(sorted(g) for g in expected_output)
+    assert groupAnagrams([""]) == [[""]]
+    assert groupAnagrams([]) == []
+    print("All tests passed.")

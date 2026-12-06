@@ -1,11 +1,19 @@
 """
-Sum Root to Leaf Numbers
+LeetCode 129: Sum Root to Leaf Numbers
 https://leetcode.com/problems/sum-root-to-leaf-numbers/
 
 You are given the root of a binary tree containing digits from 0 to 9 only.
 Each root-to-leaf path in the tree represents a number.
 For example, the root-to-leaf path 1 -> 2 -> 3 represents the number 123.
 Return the total sum of all root-to-leaf numbers.
+
+Ex1:
+Input: root = [1,2,3]
+Output: 25
+
+Ex2:
+Input: root = [4,9,0,5,1]
+Output: 1026
 
 Approaches:
 1. sumNumbersIterative: DFS with an explicit stack. Time O(n), Space O(H).
@@ -117,31 +125,28 @@ if __name__ == "__main__":
     root = TreeNode(1)
     root.left = TreeNode(2)
     root.right = TreeNode(3)
-    print(sumNumbers(root))
-    print(sumNumbersIterative(root))
-    print(sumNumbersMorris(root))
+    for f in (sumNumbers, sumNumbersIterative, sumNumbersMorris):
+        assert f(root) == 25
 
     #      2
     #    /  \
     #   3   4
     #  / \
     # 1   5
-
-    # 231+235+24
+    # 231 + 235 + 24 = 490
     root2 = TreeNode(2)
     root2.left = TreeNode(3)
     root2.right = TreeNode(4)
     root2.left.left = TreeNode(1)
     root2.left.right = TreeNode(5)
-    print(sumNumbers(root2))
-    print(sumNumbersIterative(root2))
-    print(sumNumbersMorris(root2))
+    for f in (sumNumbers, sumNumbersIterative, sumNumbersMorris):
+        assert f(root2) == 490
 
-    #     [5, 3, 2, 7, 0, 6, null, null, null, 0] , 6363
-    #      5
-    #     / \
-    #    3   2
-    #   / \  /
-    #  7  0  6
-    #     \
-    #      0
+    root3 = TreeNode(4)
+    root3.left = TreeNode(9)
+    root3.right = TreeNode(0)
+    root3.left.left = TreeNode(5)
+    root3.left.right = TreeNode(1)
+    for f in (sumNumbers, sumNumbersIterative, sumNumbersMorris):
+        assert f(root3) == 1026
+    print("All tests passed.")

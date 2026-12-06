@@ -1,9 +1,23 @@
 """
-Can Place Flowers - https://leetcode.com/problems/can-place-flowers/
+LeetCode 605: Can Place Flowers
+https://leetcode.com/problems/can-place-flowers/
+
+You have a long flowerbed in which some plots are planted (1) and some are not
+(0). Flowers cannot be planted in adjacent plots. Given an integer array
+flowerbed and an integer n, return true if n new flowers can be planted
+without violating the no-adjacent-flowers rule, false otherwise.
+
+Ex1:
+Input: flowerbed = [1,0,0,0,1], n = 1
+Output: true
+
+Ex2:
+Input: flowerbed = [1,0,0,0,1], n = 2
+Output: false
 
 Approaches:
-1. canPlaceFlower: Greedy single-pass scan planting whenever both neighbors
-   are empty. Time: O(n), Space: O(1).
+    1. canPlaceFlower: Greedy single-pass scan planting whenever both neighbors
+       are empty. Time: O(n), Space: O(1).
 """
 
 from typing import List
@@ -27,21 +41,11 @@ def canPlaceFlower(flowerbed: List[int], n: int) -> bool:
 
 
 if __name__ == "__main__":
-    # 0 0 0 0 0
-    f1 = [0, 0]
-    print(canPlaceFlower(f1, 1))  # True
-
-    f2 = [1, 0, 0, 0, 1]
-    print(canPlaceFlower(f2, 2))  # False
-
-    f3 = [0, 0, 1, 0, 1]
-    print(canPlaceFlower(f3, 1))  # True
-
-    f4 = [0, 0, 0, 0, 0]
-    print(canPlaceFlower(f4, 3))  # True
-
-    f5 = [1, 0, 0, 0, 0]
-    print(canPlaceFlower(f5, 3))  # False
-
-    f6 = [1, 0, 0, 0, 0, 1]
-    print(canPlaceFlower(f6, 2))  # False
+    assert canPlaceFlower([1, 0, 0, 0, 1], 1) is True
+    assert canPlaceFlower([1, 0, 0, 0, 1], 2) is False
+    assert canPlaceFlower([0, 0], 1) is True
+    assert canPlaceFlower([0, 0, 1, 0, 1], 1) is True
+    assert canPlaceFlower([0, 0, 0, 0, 0], 3) is True
+    assert canPlaceFlower([1, 0, 0, 0, 0], 3) is False
+    assert canPlaceFlower([1, 0, 0, 0, 0, 1], 2) is False
+    print("All tests passed.")

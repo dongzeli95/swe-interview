@@ -1,20 +1,33 @@
 """
-Guess the Word (LeetCode 843)
-https://leetcode.com/problems/guess-the-word/description/
+LeetCode 843: Guess the Word
+https://leetcode.com/problems/guess-the-word/
+
+You are given an array of unique 6-letter strings `words` and an API
+Master.guess(word) that returns the number of exact (value and position)
+matches of `word` against a hidden secret word from the list (or -1 if
+`word` is not in the list). Find the secret word within the allowed number of
+guesses by calling master.guess.
+
+Ex1:
+Input: secret = "acckzz", words = ["acckzz","ccbazz","eiowzz","abcczz"]
+Output: the secret is found (guess("acckzz") returns 6)
+
+Ex2:
+Input: secret = "hamada", words = ["hamada","khaled"]
+Output: the secret is found
 
 Approaches (mirroring the C++ source 1-to-1):
-  1. Solution  - Score-based minimax-ish greedy: on each round pick the word whose
-                 total match-score against the remaining candidates is highest,
-                 then filter by the returned match count. O(N^2) per round.
-  2. Solution2 - Weight-and-sort heuristic: precompute per-position letter
-                 frequencies, sort words by "similarity to the corpus", then
-                 guess in that order and filter by match count. O(N log N) sort
-                 plus O(N) filter per round.
-  3. Solution3 - Wordle-style match function (two-pass) that returns a response
-                 string using green/yellow/gray coloring; O(L) per call where
-                 L is the word length.
+    1. Solution: Score-based minimax-ish greedy. On each round pick the word
+       whose total match-score against the remaining candidates is highest,
+       then filter by the returned match count. Time: O(N^2) per round.
+    2. Solution2: Weight-and-sort heuristic. Precompute per-position letter
+       frequencies, sort words by similarity to the corpus, then guess in that
+       order and filter by match count. Time: O(N log N) sort plus O(N)
+       filter per round.
+    3. Solution3: Wordle-style match function (two-pass) that returns a
+       response string using green/yellow/gray coloring.
+       Time: O(L) per call, L = word length.
 """
-
 from collections import defaultdict
 from typing import List
 
@@ -137,3 +150,38 @@ class Solution3:
                 ret[i] = self.response_colors[2]
 
         return ''.join(ret)
+
+
+class _Master:
+    def __init__(self, secret, words):
+        self.secret = secret
+        self.words = set(words)
+        self.calls = 0
+        self.found = False
+
+    def guess(self, word):
+        self.calls += 1
+        if word not in self.words:
+            return -1
+        m = sum(1 for a, b in zip(word, self.secret) if a == b)
+        if m == 6:
+            self.found = True
+        return m
+
+
+if __name__ == "__main__":
+    cases = [
+        ("acckzz", ["acckzz", "ccbazz", "eiowzz", "abcczz"]),
+        ("hamada", ["hamada", "khaled"]),
+    ]
+    for secret, words in cases:
+        for cls in (Solution, Solution2):
+            master = _Master(secret, words)
+            cls().findSecretWord(words, master)
+            assert master.found and master.calls <= 10
+
+    s3 = Solution3()
+    assert s3.match("abcdef", "abcdef") == "GGGGGG"
+    assert s3.match("abcdef", "ghijkl") == "XXXXXX"
+    assert s3.match("abcdef", "bacdef") == "YYGGGG"
+    print("All tests passed.")

@@ -1,10 +1,22 @@
 """
-Longest Non-Decreasing Subarray From Two Arrays
-https://leetcode.com/problems/longest-non-decreasing-subarray-from-two-arrays
+LeetCode 2771: Longest Non-decreasing Subarray From Two Arrays
+https://leetcode.com/problems/longest-non-decreasing-subarray-from-two-arrays/
 
 Given two 0-indexed integer arrays nums1 and nums2 of length n, construct nums3
-of length n by picking nums1[i] or nums2[i] at each index. Return the length of
-the longest non-decreasing subarray achievable in nums3.
+of length n by assigning either nums1[i] or nums2[i] to nums3[i]. Maximize the
+length of the longest non-decreasing subarray of nums3 and return that length.
+
+Ex1:
+Input: nums1 = [2,3,1], nums2 = [1,2,1]
+Output: 2
+
+Ex2:
+Input: nums1 = [1,3,2,1], nums2 = [2,2,3,4]
+Output: 4
+
+Ex3:
+Input: nums1 = [1,1], nums2 = [2,2]
+Output: 2
 
 Approaches:
     1. maxNonDecreasingLen: 2D DP where dp[i][j] is the length of the longest
@@ -52,3 +64,4 @@ if __name__ == "__main__":
     nums1 = [1]
     nums2 = [2]
     assert maxNonDecreasingLen(nums1, nums2) == 1
+    print("All tests passed.")

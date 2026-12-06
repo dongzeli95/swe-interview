@@ -1,5 +1,6 @@
 """
-Rotting Oranges - https://leetcode.com/problems/rotting-oranges
+LeetCode 994: Rotting Oranges
+https://leetcode.com/problems/rotting-oranges/
 
 You are given an m x n grid where each cell can have one of three values:
     0 - empty cell
@@ -10,9 +11,21 @@ Every minute, any fresh orange that is 4-directionally adjacent to a rotten
 orange becomes rotten. Return the minimum number of minutes that must elapse
 until no cell has a fresh orange, or -1 if impossible.
 
+Ex1:
+Input: grid = [[2,1,1],[1,1,0],[0,1,1]]
+Output: 4
+
+Ex2:
+Input: grid = [[2,1,1],[0,1,1],[1,0,1]]
+Output: -1
+
+Ex3:
+Input: grid = [[0,2]]
+Output: 0
+
 Approaches:
-  1. Multi-source BFS: seed queue with all rotten oranges, expand level-by-level.
-     Time: O(m*n), Space: O(m*n)
+    1. Multi-source BFS: seed queue with all rotten oranges, expand
+       level-by-level. Time: O(m*n), Space: O(m*n).
 """
 
 from collections import deque
@@ -70,3 +83,5 @@ if __name__ == "__main__":
 
     grid = [[0, 2]]
     assert orangesRotting(grid) == 0
+
+    print("All tests passed.")

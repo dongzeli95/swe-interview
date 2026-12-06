@@ -1,15 +1,25 @@
 """
 LeetCode 1268: Search Suggestions System
-https://leetcode.com/problems/search-suggestions-system
+https://leetcode.com/problems/search-suggestions-system/
 
 Given an array of product strings and a searchWord, return, after each
 prefix of searchWord, up to 3 lexicographically-smallest products that
 share that prefix.
 
+Ex1:
+Input: products = ["mobile","mouse","moneypot","monitor","mousepad"], searchWord = "mouse"
+Output: [["mobile","moneypot","monitor"],["mobile","moneypot","monitor"],
+         ["mouse","mousepad"],["mouse","mousepad"],["mouse","mousepad"]]
+
+Ex2:
+Input: products = ["havana"], searchWord = "havana"
+Output: [["havana"],["havana"],["havana"],["havana"],["havana"],["havana"]]
+
 Approaches:
     1. Trie with stateful current-node pointer + DFS for up to 3 words.
        Build: O(sum(len(p)) for p in products), each query step: O(1) to
        descend one char + O(1) amortized DFS bounded by 3 * (max word len).
+       Space: O(sum(len(p))).
 """
 
 from typing import List

@@ -6,6 +6,18 @@ Given an integer array nums and an integer k, find the longest strictly
 increasing subsequence such that the difference between adjacent elements
 is at most k.
 
+Ex1:
+Input: nums = [4,2,1,4,3,4,5,8,15], k = 3
+Output: 5
+
+Ex2:
+Input: nums = [7,4,5,1,8,12,4,7], k = 5
+Output: 4
+
+Ex3:
+Input: nums = [1,5], k = 1
+Output: 1
+
 Approaches:
 1. lengthOfLIS    - O(n^2) time, O(n) space DP.
 2. lengthOfLISSeg - O(n log m) time, O(m) space using a segment tree over

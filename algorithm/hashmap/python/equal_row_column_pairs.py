@@ -1,15 +1,23 @@
 """
-Equal Row and Column Pairs
-https://leetcode.com/problems/equal-row-and-column-pairs
+LeetCode 2352: Equal Row and Column Pairs
+https://leetcode.com/problems/equal-row-and-column-pairs/
 
 Given a 0-indexed n x n integer matrix grid, return the number of pairs
-(ri, cj) such that row ri and column cj are equal.
+(ri, cj) such that row ri and column cj are equal. A row and column pair is
+equal if they contain the same elements in the same order.
+
+Ex1:
+Input: grid = [[3,2,1],[1,7,6],[2,7,7]]
+Output: 1
+
+Ex2:
+Input: grid = [[3,1,2,2],[1,4,4,5],[2,4,2,2],[2,4,2,2]]
+Output: 3
 
 Approaches:
-1. equalPairs - Hash map keyed by row/column labels storing serialized
-   sequences, then pairwise compare. Time: O(n^2), Space: O(n^2).
+    1. equalPairs: Hash map keyed by row/column labels storing serialized
+       sequences, then pairwise compare. Time: O(n^3), Space: O(n^2).
 """
-
 from typing import List
 
 
@@ -48,8 +56,7 @@ def equalPairs(grid: List[List[int]]) -> int:
 
 
 if __name__ == "__main__":
-    grid1 = [[3, 2, 1], [1, 7, 6], [2, 7, 7]]
-    assert equalPairs(grid1) == 1
-
-    grid2 = [[3, 1, 2, 2], [1, 4, 4, 5], [2, 4, 2, 2], [2, 4, 2, 2]]
-    assert equalPairs(grid2) == 3
+    assert equalPairs([[3, 2, 1], [1, 7, 6], [2, 7, 7]]) == 1
+    assert equalPairs([[3, 1, 2, 2], [1, 4, 4, 5], [2, 4, 2, 2], [2, 4, 2, 2]]) == 3
+    assert equalPairs([]) == 0
+    print("All tests passed.")

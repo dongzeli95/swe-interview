@@ -1,12 +1,25 @@
 """
-Number of Provinces
-https://leetcode.com/problems/number-of-provinces
+LeetCode 547: Number of Provinces
+https://leetcode.com/problems/number-of-provinces/
+
+There are n cities, some directly connected. A province is a group of directly or
+indirectly connected cities. Given an n x n matrix isConnected where
+isConnected[i][j] = 1 if city i and city j are directly connected (0 otherwise),
+return the total number of provinces.
+
+Ex1:
+Input: isConnected = [[1,1,0],[1,1,0],[0,0,1]]
+Output: 2
+
+Ex2:
+Input: isConnected = [[1,0,0],[0,1,0],[0,0,1]]
+Output: 3
 
 Approaches:
-1. Build an adjacency-list graph, then DFS from each unvisited node.
-   Time: O(N^2) to build the graph (dense) and DFS. Space: O(N^2).
-2. DFS directly on the adjacency matrix without building a separate graph.
-   Time: O(N^2). Space: O(N).
+    1. Build an adjacency-list graph, then DFS from each unvisited node.
+       Time: O(N^2) to build the graph (dense) and DFS, Space: O(N^2).
+    2. DFS directly on the adjacency matrix without building a separate graph.
+       Time: O(N^2), Space: O(N).
 """
 
 from collections import defaultdict
@@ -81,3 +94,4 @@ if __name__ == "__main__":
     isConnected2 = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
     assert Solution().findCircleNum(isConnected2) == 3
     assert Solution2().findCircleNum(isConnected2) == 3
+    print("All tests passed.")

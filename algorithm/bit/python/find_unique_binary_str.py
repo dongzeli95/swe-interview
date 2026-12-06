@@ -5,6 +5,14 @@ https://leetcode.com/problems/find-unique-binary-string/
 Given an array of strings nums containing n unique binary strings each of
 length n, return a binary string of length n that does not appear in nums.
 
+Ex1:
+Input: nums = ["01","10"]
+Output: "11"  (any binary string of length 2 not in nums, e.g. "00", is also accepted)
+
+Ex2:
+Input: nums = ["111","011","001"]
+Output: "101"  (any valid answer is accepted)
+
 Approaches (mirroring the C++ file 1-to-1):
     1. HashTable  — insert every string parsed as int into a set, then scan
        0..n for a missing integer and format it back to a binary string.
@@ -84,3 +92,21 @@ class Solution3:
             ans.append("1" if curr == "0" else "0")
 
         return "".join(ans)
+
+
+if __name__ == "__main__":
+    cases = [["01", "10"], ["00", "01"], ["111", "011", "001"], ["0"]]
+    for sol in (Solution(), Solution3()):
+        for nums in cases:
+            res = sol.findDifferentBinaryString(nums)
+            assert len(res) == len(nums)
+            assert set(res) <= {"0", "1"}
+            assert res not in nums
+
+    # Solution2 (popcount trick) is only valid when popcounts leave a gap
+    # that maps to a valid string; test it on the LeetCode examples.
+    for nums in (["01", "10"], ["111", "011", "001"]):
+        res = Solution2().findDifferentBinaryString(nums)
+        assert len(res) == len(nums) and res not in nums
+
+    print("All tests passed.")

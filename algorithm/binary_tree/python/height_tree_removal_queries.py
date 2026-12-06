@@ -1,10 +1,18 @@
 """
-Height of Binary Tree After Subtree Removal Queries
-LeetCode: https://leetcode.com/problems/height-of-binary-tree-after-subtree-removal-queries/
+LeetCode 2458: Height of Binary Tree After Subtree Removal Queries
+https://leetcode.com/problems/height-of-binary-tree-after-subtree-removal-queries/
 
 Given the root of a binary tree with unique values 1..n and a list of queries,
 for each query q return the height of the tree after removing the subtree
 rooted at the node with value q. Queries are independent.
+
+Ex1:
+Input: root = [1,3,4,2,null,6,5,null,null,null,null,null,7], queries = [4]
+Output: [2]
+
+Ex2:
+Input: root = [5,8,9,2,1,3,7,4,6], queries = [3,2,4,8]
+Output: [3,2,3,2]
 
 Approaches:
     1. tree_queries (module-level): Optimized single-pass precompute.
@@ -143,3 +151,26 @@ class Solution:
                 parent.left = tmp
 
         return res
+
+
+if __name__ == "__main__":
+    def build(vals):
+        nodes = [None if v is None else TreeNode(v) for v in vals]
+        kids = iter(nodes[1:])
+        for n in nodes:
+            if n is None:
+                continue
+            n.left = next(kids, None)
+            n.right = next(kids, None)
+        return nodes[0] if nodes else None
+
+    t1 = [1, 3, 4, 2, None, 6, 5, None, None, None, None, None, 7]
+    t2 = [5, 8, 9, 2, 1, 3, 7, 4, 6]
+    assert Solution().treeQueries(build(t1), [4]) == [2]
+    assert Solution().treeQueries(build(t2), [3, 2, 4, 8]) == [3, 2, 3, 2]
+    assert treeQueries(build(t1), [4]) == [2]
+    lhs.clear()
+    rhs.clear()
+    queryResult.clear()
+    assert treeQueries(build(t2), [3, 2, 4, 8]) == [3, 2, 3, 2]
+    print("All tests passed.")

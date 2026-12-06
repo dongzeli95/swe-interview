@@ -1,13 +1,22 @@
-"""Meeting Scheduler.
+"""
+Meeting Scheduler
 
-Design a meeting scheduler that books D consecutive available time slots or
-rejects the request, and can cancel a previously scheduled meeting by id.
+Design a meeting scheduler that books time slots for incoming meetings. A meeting
+occupies one or more consecutive time slots and never overlaps another meeting.
+Initially there are 8 available slots (0..7). The scheduler supports:
+  (A) schedule(D): book D consecutive available slots (D in 1..8), or reject
+      the meeting if there are no such slots.
+  (B) cancel(id): free all slots booked for a previously scheduled meeting.
+
+Ex1:
+Input: schedule(2), schedule(1), cancel(first meeting), schedule(3), schedule(4)
+Output: "0#2", "2#1", True, "3#3", "REJECT"
 
 Approaches:
     1. Scheduler: linear scan over a boolean slot array.
        - schedule(D): O(N * D) worst case scan for a free window.
-       - cancel(id):  O(D) to free the booked slots.
-       - Space:       O(N) for the slot array.
+       - cancel(id): O(D) to free the booked slots.
+       - Space: O(N) for the slot array.
 """
 
 from typing import Tuple
@@ -53,25 +62,14 @@ class Scheduler:
 
 if __name__ == "__main__":
     s = Scheduler(8)
-    # [2, 1, 3, 4]
-    # schedule a meeting duration 2
     meeting2 = s.schedule(2)
-    s.debug()
-    # schedule meeting duration 1
-    s.schedule(1)
-    s.debug()
-    # cancel meeting with duration 2
-    s.cancel(meeting2)
-    s.debug()
-    # schedule meeting duration 3
-    s.schedule(3)
-    s.debug()  # 110000
-    # schedule meeting duration 4
-    meeting4 = s.schedule(4)
-    print(meeting4)  # REJECT
-
-    meeting2 = s.schedule(2)
-    s.debug()
-
-    meeting2 = s.schedule(2)
-    s.debug()
+    assert meeting2 == "0#2"
+    assert s.schedule(1) == "2#1"
+    assert s.cancel(meeting2) is True
+    assert s.slots == [True, True, False, True, True, True, True, True]
+    assert s.schedule(3) == "3#3"
+    assert s.schedule(4) == "REJECT"
+    assert s.schedule(2) == "0#2"
+    assert s.schedule(2) == "6#2"
+    assert s.schedule(1) == "REJECT"
+    print("All tests passed.")

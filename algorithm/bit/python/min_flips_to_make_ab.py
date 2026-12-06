@@ -1,8 +1,17 @@
-"""Min flips to make the string 'a's followed by 'b's.
+"""
+Minimum Flips to Make 'a's Followed by 'b's
 
 The input string only contains 'a' and 'b'. Find the minimum number of
 flips required so that all 'a's come before all 'b's (i.e., the string
 matches a pattern like a*b*).
+
+Ex1:
+Input: s = "abba"
+Output: 1
+
+Ex2:
+Input: s = "bbaaa"
+Output: 2
 
 Approaches:
     1. minFlip: bitmask enumeration of every valid a*b* target and XOR/popcount
@@ -52,3 +61,4 @@ if __name__ == "__main__":
 
     str3 = "abbaaabababaaa"
     assert minFlip(str3) == 5
+    print("All tests passed.")

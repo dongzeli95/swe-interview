@@ -1,14 +1,28 @@
 """
-Minimum Time to Finish the Race
-https://leetcode.com/problems/minimum-time-to-finish-the-race/description/
+LeetCode 2188: Minimum Time to Finish the Race
+https://leetcode.com/problems/minimum-time-to-finish-the-race/
+
+You are given tires[i] = [fi, ri]: the ith tire finishes its xth successive lap
+in fi * ri^(x-1) seconds. You are also given changeTime and numLaps. You may
+start with any tire (unlimited supply of each) and after every lap you may change
+to any tire (including the same type) by waiting changeTime seconds. Return the
+minimum time to finish the race.
+
+Ex1:
+Input: tires = [[2,3],[3,4]], changeTime = 5, numLaps = 4
+Output: 21
+
+Ex2:
+Input: tires = [[1,10],[2,2],[3,4]], changeTime = 6, numLaps = 5
+Output: 25
 
 Approaches:
-1. minimumFinishTime: DP with tire-usage precomputation, then combine sub-laps.
-   - First, for each tire compute the minimum time to run i consecutive laps
-     without changing (amortized constant per tire, since we break once a
-     change becomes cheaper than continuing).
-   - Then combine: dp[i] = min(dp[i-j] + changeTime + dp[j]) for 1 <= j < i.
-   - Time: O(max(numLaps^2, tires)), Space: O(numLaps).
+    1. minimumFinishTime: DP with tire-usage precomputation, then combine sub-laps.
+       - For each tire compute the minimum time to run i consecutive laps without
+         changing (amortized constant per tire, since we break once a change
+         becomes cheaper than continuing).
+       - Then combine: dp[i] = min(dp[i-j] + changeTime + dp[j]) for 1 <= j < i.
+       - Time: O(max(numLaps^2, tires)), Space: O(numLaps).
 """
 
 from typing import List
@@ -46,3 +60,9 @@ def minimumFinishTime(tires: List[List[int]], changeTime: int, numLaps: int) -> 
             dp[i] = min(dp[i], dp[i - j] + changeTime + dp[j])
 
     return dp[numLaps]
+
+
+if __name__ == "__main__":
+    assert minimumFinishTime([[2, 3], [3, 4]], 5, 4) == 21
+    assert minimumFinishTime([[1, 10], [2, 2], [3, 4]], 6, 5) == 25
+    print("All tests passed.")

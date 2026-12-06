@@ -1,13 +1,21 @@
 """
-Merge k Sorted Lists — https://leetcode.com/problems/merge-k-sorted-lists/
+LeetCode 23: Merge k Sorted Lists
+https://leetcode.com/problems/merge-k-sorted-lists/
 
 You are given an array of k linked-lists, each sorted in ascending order.
 Merge all the linked-lists into one sorted linked-list and return it.
 
-Approaches:
-    1. mergeKLists — min-heap over list heads. Time: O(N log k), Space: O(k).
-"""
+Ex1:
+Input: lists = [[1,4,5],[1,3,4],[2,6]]
+Output: [1,1,2,3,4,4,5,6]
 
+Ex2:
+Input: lists = []
+Output: []
+
+Approaches:
+    1. mergeKLists: min-heap over list heads. Time: O(N log k), Space: O(k).
+"""
 import heapq
 from typing import List, Optional
 
@@ -52,20 +60,26 @@ def mergeKLists(lists: List[Optional[ListNode]]) -> Optional[ListNode]:
     return head.next
 
 
+def _build(vals):
+    head = ListNode(-1)
+    cur = head
+    for v in vals:
+        cur.next = ListNode(v)
+        cur = cur.next
+    return head.next
+
+
+def _to_list(node):
+    out = []
+    while node:
+        out.append(node.val)
+        node = node.next
+    return out
+
+
 if __name__ == "__main__":
-    l1 = ListNode(1)
-    l1.next = ListNode(4)
-    l1.next.next = ListNode(5)
-
-    l2 = ListNode(1)
-    l2.next = ListNode(3)
-    l2.next.next = ListNode(4)
-
-    l3 = ListNode(2)
-    l3.next = ListNode(6)
-
-    lists = [l1, l2, l3]
-    res = mergeKLists(lists)
-    while res:
-        print(res.val)
-        res = res.next
+    lists = [_build([1, 4, 5]), _build([1, 3, 4]), _build([2, 6])]
+    assert _to_list(mergeKLists(lists)) == [1, 1, 2, 3, 4, 4, 5, 6]
+    assert mergeKLists([]) is None
+    assert mergeKLists([None]) is None
+    print("All tests passed.")

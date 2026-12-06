@@ -7,8 +7,14 @@ number of boxes that can be stacked on each other. A box may be rotated
 if its width is strictly less than the width of the box below it. The same
 physical box cannot be used twice in a stack (even in different orientations).
 
+Ex1:
+Input: boxes = [[2,2],[3,2],[3,4],[4,3]]
+Output: 3
+(Start with a box having a 4, then [3,2] with width 3, then [2,2]. Cannot use
+both [3,4] and [4,3] regardless of rotation.)
+
 Approaches:
-    1. maxStackedBoxes - O(n^2) DP over all orientations sorted by width,
+    1. maxStackedBoxes: O(n^2) DP over all orientations sorted by width,
        tracking original box index to prevent reusing the same physical box.
 """
 
@@ -57,8 +63,7 @@ def maxStackedBoxes(boxes: List[Box]) -> int:
 
 
 if __name__ == "__main__":
-    # boxes = [Box(2, 2, 0), Box(3, 2, 1), Box(3, 4, 2), Box(4, 3, 3)]
-    # print(maxStackedBoxes(boxes))
+    boxes1 = [Box(2, 2, 0), Box(3, 2, 1), Box(3, 4, 2), Box(4, 3, 3)]
+    assert maxStackedBoxes(boxes1) == 3
 
-    boxes2 = [Box(5, 1, 0), Box(4, 3, 1), Box(3, 2, 2)]
-    print(maxStackedBoxes(boxes2))
+    print("All tests passed.")

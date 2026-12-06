@@ -1,45 +1,30 @@
-# https://leetcode.com/problems/minimum-costs-using-the-train-line/
+"""
+LeetCode 2361: Minimum Costs Using the Train Line
+https://leetcode.com/problems/minimum-costs-using-the-train-line/
 
-# A train line going through a city has two routes, the regular route and the express route. 
-# Both routes go through the same n + 1 stops labeled from 0 to n. Initially, you start on the regular route at stop 0.
+A train line has two routes, regular and express, both through the same n + 1
+stops labeled 0..n. You start on the regular route at stop 0. regular[i] (1-indexed)
+is the cost from stop i-1 to stop i on the regular route, express[i] likewise on
+the express route. expressCost is the cost to transfer from regular to express
+(paid every time you do so); transferring from express back to regular is free,
+and staying on express has no extra cost. Return a 1-indexed array costs of
+length n where costs[i] is the minimum cost to reach stop i from stop 0 (a stop
+can be reached via either route).
 
-# You are given two 1-indexed integer arrays regular and express, both of length n. 
-# regular[i] describes the cost it takes to go from stop i - 1 to stop i using the regular route, and express[i] describes the cost it takes to go from stop i - 1 to stop i using the express route.
+Ex1:
+Input: regular = [1,6,9,5], express = [5,2,3,10], expressCost = 8
+Output: [1,7,14,19]
 
-# You are also given an integer expressCost which represents the cost to transfer from the regular route to the express route.
+Ex2:
+Input: regular = [11,5,13], express = [7,10,6], expressCost = 3
+Output: [10,15,24]
 
-# Note that:
-
-# There is no cost to transfer from the express route back to the regular route.
-# You pay expressCost every time you transfer from the regular route to the express route.
-# There is no extra cost to stay on the express route.
-# Return a 1-indexed array costs of length n, where costs[i] is the minimum cost to reach stop i from stop 0.
-
-# Note that a stop can be counted as reached from either route.
-
-# Ex1:
-# Input: regular = [1,6,9,5], express = [5,2,3,10], expressCost = 8
-# Output: [1,7,14,19]
-# Explanation: The diagram above shows how to reach stop 4 from stop 0 with minimum cost.
-# - Take the regular route from stop 0 to stop 1, costing 1.
-# - Take the express route from stop 1 to stop 2, costing 8 + 2 = 10.
-# - Take the express route from stop 2 to stop 3, costing 3.
-# - Take the regular route from stop 3 to stop 4, costing 5.
-# The total cost is 1 + 10 + 3 + 5 = 19.
-# Note that a different route could be taken to reach the other stops with minimum cost.
-
-# Ex2:
-# Input: regular = [11,5,13], express = [7,10,6], expressCost = 3
-# Output: [10,15,24]
-# Explanation: The diagram above shows how to reach stop 3 from stop 0 with minimum cost.
-# - Take the express route from stop 0 to stop 1, costing 3 + 7 = 10.
-# - Take the regular route from stop 1 to stop 2, costing 5.
-# - Take the express route from stop 2 to stop 3, costing 3 + 6 = 9.
-# The total cost is 10 + 5 + 9 = 24.
-# Note that the expressCost is paid again to transfer back to the express route.
-
-# reg[i] = reg[i-1] + cost or exp[i-1] + cost
-# exp[i] = exp[i-1] + cost or reg[i-1] + cost + 8
+Approaches:
+    1. DP over two states per stop:
+       reg[i] = min(reg[i-1], exp[i-1]) + regular[i]
+       exp[i] = min(exp[i-1], reg[i-1] + expressCost) + express[i]
+       Time: O(n), Space: O(n).
+"""
 
 # Time: O(n), Space: O(n)
 def minimumCost(regular, express, expressCost):
@@ -64,18 +49,10 @@ def minimumCost(regular, express, expressCost):
 
     return res
 
-def main():
-    # Ex1: [1,7,14,19]
-    regular = [1,6,9,5]
-    express = [5,2,3,10]
-    expressCost = 8
-    print(minimumCost(regular, express, expressCost))
-
-    # Ex2: [10,15,24]
-    regular = [11,5,13]
-    express = [7,10,6]
-    expressCost = 3
-    print(minimumCost(regular, express, expressCost))
 
 if __name__ == "__main__":
-    main()
+    assert minimumCost([1, 6, 9, 5], [5, 2, 3, 10], 8) == [1, 7, 14, 19]
+    assert minimumCost([11, 5, 13], [7, 10, 6], 3) == [10, 15, 24]
+    assert minimumCost([], [], 5) == []
+
+    print("All tests passed.")

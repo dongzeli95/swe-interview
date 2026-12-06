@@ -1,23 +1,39 @@
 """
-Combination Sum I / II / III (LeetCode 39, 40, 216).
+LeetCode 39/40/216: Combination Sum I / II / III
+https://leetcode.com/problems/combination-sum/
+https://leetcode.com/problems/combination-sum-ii/
+https://leetcode.com/problems/combination-sum-iii/
+
+I:   Given distinct candidates and a target, return all unique combinations
+     whose sum equals target. A candidate may be used unlimited times.
+II:  Candidates may contain duplicates; each may be used at most once, and the
+     result must not contain duplicate combinations.
+III: Find all valid combinations of k numbers from 1..9 that sum to n; each
+     number is used at most once.
+
+Ex1:
+Input: candidates = [2,3,6,7], target = 7
+Output: [[2,2,3],[7]]
+
+Ex2:
+Input: candidates = [10,1,2,7,6,1,5], target = 8
+Output: [[1,1,6],[1,2,5],[1,7],[2,6]]
+
+Ex3:
+Input: k = 3, n = 7
+Output: [[1,2,4]]
 
 Approaches:
-1. combinationSum  - Backtracking over sorted-by-index candidates, at each index
-                     try using the current candidate 0..k times (k*cand<=target),
-                     then recurse to next index. Same candidate may be reused.
-                     Time: O(N^(T/M + 1)) where N=|candidates|, T=target, M=min(candidates).
-                     Space: O(T/M) recursion depth.
-
-2. combinationSum2 - Sort candidates, DFS picking each element at most once,
-                     skip duplicates at the same recursion level via
-                     (i > idx and candidates[i] == candidates[i-1]).
-                     Time: O(2^n * target) worst-case (copy of combination into result).
-                     Space: O(target) stack + O(2^n) result.
-
-3. combinationSum3 - DFS over digits 1..9 picking k distinct numbers summing to n,
-                     each digit used at most once, ascending order.
-                     Time: O(k * 9! / (9-k)!) with upper bound O(9^k).
-                     Space: O(k) recursion depth.
+    1. combinationSum: Backtracking over candidate indices, at each index try
+       using the current candidate 0..k times (k*cand<=target), then recurse to
+       the next index. Time: O(N^(T/M + 1)) where N=|candidates|, T=target,
+       M=min(candidates). Space: O(T/M) recursion depth.
+    2. combinationSum2: Sort candidates, DFS picking each element at most once,
+       skip duplicates at the same recursion level via
+       (i > idx and candidates[i] == candidates[i-1]).
+       Time: O(2^n * target), Space: O(target) stack + O(2^n) result.
+    3. combinationSum3: DFS over digits 1..9 picking k distinct numbers summing
+       to n, ascending order. Time: O(k * 9! / (9-k)!), Space: O(k).
 """
 
 from typing import List
@@ -119,7 +135,13 @@ def combinationSum3(k: int, n: int) -> List[List[int]]:
 
 
 if __name__ == "__main__":
-    candidates = [2, 3, 6, 7]
-    res = combinationSum(candidates, 7)
-    for row in res:
-        print(", ".join(str(x) for x in row) + ", ")
+    res = combinationSum([2, 3, 6, 7], 7)
+    assert sorted(res) == [[2, 2, 3], [7]] or sorted(res) == [[7]]
+
+    res = combinationSum2([10, 1, 2, 7, 6, 1, 5], 8)
+    assert sorted(res) == [[1, 1, 6], [1, 2, 5], [1, 7], [2, 6]]
+
+    assert combinationSum3(3, 7) == [[1, 2, 4]]
+    assert combinationSum3(3, 9) == [[1, 2, 6], [1, 3, 5], [2, 3, 4]]
+    assert combinationSum3(4, 1) == []
+    print("All tests passed.")

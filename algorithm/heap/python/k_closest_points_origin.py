@@ -1,17 +1,24 @@
 """
-K Closest Points to Origin
+LeetCode 973: K Closest Points to Origin
 https://leetcode.com/problems/k-closest-points-to-origin/
 
 Given an array of points where points[i] = [xi, yi] represents a point on the
-X-Y plane and an integer k, return the k closest points to the origin (0, 0).
+X-Y plane and an integer k, return the k closest points to the origin (0, 0)
+by Euclidean distance. The answer may be returned in any order.
+
+Ex1:
+Input: points = [[1,3],[-2,2]], k = 1
+Output: [[-2,2]]
+
+Ex2:
+Input: points = [[3,3],[5,-1],[-2,4]], k = 2
+Output: [[3,3],[-2,4]]
 
 Approaches:
-    1. kClosest (Max-heap of size k):
-       Time: O(n log k), Space: O(k)
-    2. kClosestWithQuickSelect (Quickselect):
-       Time: amortized O(n), worst O(n^2), Space: O(1)
+    1. kClosest (max-heap of size k): Time: O(n log k), Space: O(k).
+    2. kClosestWithQuickSelect (quickselect): Time: amortized O(n),
+       worst O(n^2), Space: O(1).
 """
-
 import math
 import random
 from heapq import heappush, heappop
@@ -80,24 +87,19 @@ def kClosestWithQuickSelect(points, k):
     return []
 
 
+def _norm(res):
+    return sorted(map(tuple, res))
+
+
 if __name__ == "__main__":
     points = [[1, 3], [-2, 2]]
-    res = kClosest(points, 1)
-    for p in res:
-        print(p[0], p[1])
-    res = kClosestWithQuickSelect(points, 1)
-    for p in res:
-        print(p[0], p[1])
+    assert _norm(kClosest(points, 1)) == [(-2, 2)]
+    assert _norm(kClosestWithQuickSelect([[1, 3], [-2, 2]], 1)) == [(-2, 2)]
 
     points = [[3, 3], [5, -1], [-2, 4]]
-    res = kClosest(points, 2)
-    for p in res:
-        print(p[0], p[1])
-    res = kClosestWithQuickSelect(points, 2)
-    for p in res:
-        print(p[0], p[1])
+    assert _norm(kClosest(points, 2)) == [(-2, 4), (3, 3)]
+    assert _norm(kClosestWithQuickSelect([[3, 3], [5, -1], [-2, 4]], 2)) == [(-2, 4), (3, 3)]
 
     points2 = [[1, 3], [-2, 2], [2, -2]]
-    res2 = kClosestWithQuickSelect(points2, 2)
-    for p in res2:
-        print(p[0], p[1])
+    assert _norm(kClosestWithQuickSelect(points2, 2)) == [(-2, 2), (2, -2)]
+    print("All tests passed.")

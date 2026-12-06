@@ -1,5 +1,5 @@
 """
-Most Profit Assigning Work
+LeetCode 826: Most Profit Assigning Work
 https://leetcode.com/problems/most-profit-assigning-work/
 
 Given jobs with (difficulty[i], profit[i]) and workers with ability worker[j]
@@ -7,13 +7,19 @@ Given jobs with (difficulty[i], profit[i]) and workers with ability worker[j]
 the maximum total profit. Each worker takes at most one job; a job can be
 taken by multiple workers.
 
+Ex1:
+Input: difficulty = [2,4,6,8,10], profit = [10,20,30,40,50], worker = [4,5,6,7]
+Output: 100
+
+Ex2:
+Input: difficulty = [85,47,57], profit = [24,66,99], worker = [40,25,25]
+Output: 0
+
 Approaches:
     1. Two pointer greedy: sort jobs by difficulty and workers by ability,
        sweep through jobs while tracking the best profit seen so far.
-       Time:  O(n log n + q log q)  (n = #jobs, q = #workers)
-       Space: O(n)
+       Time: O(n log n + q log q) (n = #jobs, q = #workers), Space: O(n).
 """
-
 from typing import List
 
 
@@ -35,3 +41,9 @@ def maxProfitAssignment(
             i += 1
         res += best
     return res
+
+
+if __name__ == "__main__":
+    assert maxProfitAssignment([2, 4, 6, 8, 10], [10, 20, 30, 40, 50], [4, 5, 6, 7]) == 100
+    assert maxProfitAssignment([85, 47, 57], [24, 66, 99], [40, 25, 25]) == 0
+    print("All tests passed.")

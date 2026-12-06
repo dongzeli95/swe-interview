@@ -1,4 +1,16 @@
-"""Segment tree implementation (range sum with point updates).
+"""
+Segment Tree (range sum with point updates)
+
+Support two operations on an integer array: update the value at one index,
+and query the sum of a range [l, r].
+
+Ex1:
+Input: arr = [1,3,5,7,9,11]; query(1, 3)
+Output: 15
+
+Ex2:
+Input: add 7 to index 1; query(1, 3)
+Output: 22
 
 Approaches:
     1. SegmentTree: recursive 1-indexed array-backed segment tree over an
@@ -60,15 +72,10 @@ class SegmentTree:
 if __name__ == "__main__":
     arr = [1, 3, 5, 7, 9, 11]
     st = SegmentTree(arr)
-    st.print()
     # 3 + 5 + 7 = 15
-    print(
-        "Initial sum of range (1, 3):",
-        st.query(1, 0, len(arr) - 1, 1, 3),
-    )
+    assert st.query(1, 0, len(arr) - 1, 1, 3) == 15
     st.update(1, 0, len(arr) - 1, 1, 7)
-    # 22
-    print(
-        "Updated sum of range (1, 3):",
-        st.query(1, 0, len(arr) - 1, 1, 3),
-    )
+    # 10 + 5 + 7 = 22
+    assert st.query(1, 0, len(arr) - 1, 1, 3) == 22
+    assert st.query(1, 0, len(arr) - 1, 0, 5) == 1 + 10 + 5 + 7 + 9 + 11
+    print("All tests passed.")

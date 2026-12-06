@@ -1,8 +1,14 @@
 """
-LeetCode 706 - Design HashMap
-https://leetcode.com/problems/design-hashmap/description/
+LeetCode 706: Design HashMap
+https://leetcode.com/problems/design-hashmap/
 
-Design a HashMap without using any built-in hash table libraries.
+Design a HashMap without using any built-in hash table libraries. Implement
+put(key, value), get(key) (returns -1 if absent) and remove(key).
+
+Ex1:
+Input: ["MyHashMap","put","put","get","get","put","get","remove","get"]
+       [[],[1,1],[2,2],[1],[3],[2,1],[2],[2],[2]]
+Output: [null,null,null,1,-1,null,1,null,-1]
 
 Approaches (mirroring the C++ source 1-to-1):
     1. MyHashMap (direct-address table): allocate a fixed-size array of size
@@ -79,3 +85,18 @@ class MyHashMap2:
                 node.next = node.next.next
                 return
             node = node.next
+
+
+if __name__ == "__main__":
+    for cls in (MyHashMap, MyHashMap2):
+        m = cls()
+        m.put(1, 1)
+        m.put(2, 2)
+        assert m.get(1) == 1
+        assert m.get(3) == -1
+        m.put(2, 1)
+        assert m.get(2) == 1
+        m.remove(2)
+        assert m.get(2) == -1
+        m.remove(42)
+    print("All tests passed.")

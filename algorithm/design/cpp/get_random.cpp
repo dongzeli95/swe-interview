@@ -1,0 +1,105 @@
+// https://leetcode.com/problems/insert-delete-getrandom-o1/
+
+// Implement the RandomizedSet class:
+
+// RandomizedSet() Initializes the RandomizedSet object.
+// bool insert(int val) Inserts an item val into the set if not present. 
+// Returns true if the item was not present, false otherwise.
+
+// bool remove(int val) Removes an item val from the set if present. 
+// Returns true if the item was present, false otherwise.
+
+// int getRandom() Returns a random element from the current set of elements (it's guaranteed that at least one element exists when this method is called). 
+// Each element must have the same probability of being returned.
+
+// You must implement the functions of the class such that each function works in average O(1) time complexity.
+
+// Ex1:
+// Input
+// ["RandomizedSet", "insert", "remove", "insert", "getRandom", "remove", "insert", "getRandom"]
+// [[], [1], [2], [2], [], [1], [2], []]
+// Output
+// [null, true, false, true, 2, true, false, 2]
+
+// Explanation
+// RandomizedSet randomizedSet = new RandomizedSet();
+// randomizedSet.insert(1); // Inserts 1 to the set. Returns true as 1 was inserted successfully.
+// randomizedSet.remove(2); // Returns false as 2 does not exist in the set.
+// randomizedSet.insert(2); // Inserts 2 to the set, returns true. Set now contains [1,2].
+// randomizedSet.getRandom(); // getRandom() should return either 1 or 2 randomly.
+// randomizedSet.remove(1); // Removes 1 from the set, returns true. Set now contains [2].
+// randomizedSet.insert(2); // 2 was already in the set, so return false.
+// randomizedSet.getRandom(); // Since 2 is the only number in the set, getRandom() will always return 2.
+
+// [1, 2, 3]
+
+// Why we can't use similar hashmap + array to remove element in LRU cache problem?
+// Because we need to insert on one side and remove on the other side.
+// this means no matter how we optimize, we always ended up with O(n) time complexity for hashmap indices update.
+// Not like in this problem, we only have one side to insert and remove, so hashmap indices update is O(1) time complexity.
+
+
+#include <vector>
+#include <unordered_map>
+#include <cstdlib>
+#include <iostream>
+#include <cassert>
+
+using namespace std;
+
+// Time: O(1), Space: O(n)
+class RandomizedSet {
+private:
+    vector<int> arr;
+    unordered_map<int, int> m;
+
+public:
+    RandomizedSet() {}
+
+    bool insert(int val) {
+        if (m.count(val)) {
+            return false;
+        }
+        arr.push_back(val);
+        m[val] = arr.size() - 1;
+        return true;
+    }
+
+    bool remove(int val) {
+        auto it = m.find(val);
+        if (it == m.end()) {
+            return false;
+        }
+
+        int idx = it->second;
+        int last = arr.back();
+        arr[idx] = last;
+        m[last] = idx;
+        arr.pop_back();
+        m.erase(val);
+        return true;
+    }
+
+    int getRandom() {
+        return arr[rand() % arr.size()];
+    }
+};
+
+int main() {
+    RandomizedSet rs;
+
+    assert(rs.insert(1) == true);
+    assert(rs.remove(2) == false);
+    assert(rs.insert(2) == true);
+
+    // Can't assert getRandom because it's random
+    int r = rs.getRandom();
+    assert(r == 1 || r == 2);
+
+    assert(rs.remove(1) == true);
+    assert(rs.insert(2) == false);
+    assert(rs.getRandom() == 2);
+
+    cout << "All tests passed!" << endl;
+    return 0;
+}

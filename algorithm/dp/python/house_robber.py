@@ -1,15 +1,25 @@
 """
-House Robber
+LeetCode 198: House Robber
 https://leetcode.com/problems/house-robber/
 
-Given an integer array `nums` representing the amount of money at each house,
-return the maximum amount of money you can rob tonight without robbing two
-adjacent houses.
+You are a professional robber planning to rob houses along a street. Each house
+has a certain amount of money, but adjacent houses have connected security
+systems that alert the police if two adjacent houses are robbed the same night.
+Given an integer array nums with the amount at each house, return the maximum
+amount you can rob tonight without alerting the police.
+
+Ex1:
+Input: nums = [1,2,3,1]
+Output: 4
+
+Ex2:
+Input: nums = [2,7,9,3,1]
+Output: 12
 
 Approaches:
-1. rob (Top-down recursion + memoization): Time O(n), Space O(n).
-   Without memoization time would be O(n^2).
-2. robWithDP (Bottom-up DP table): Time O(n), Space O(n).
+    1. rob (top-down recursion + memoization): Time: O(n), Space: O(n).
+       Without memoization time would be exponential.
+    2. robWithDP (bottom-up DP table): Time: O(n), Space: O(n).
 """
 
 from typing import List
@@ -73,3 +83,4 @@ if __name__ == "__main__":
     nums = [1, 2, 3, 1]
     assert rob(nums) == 4
     assert robWithDP(nums) == 4
+    print("All tests passed.")

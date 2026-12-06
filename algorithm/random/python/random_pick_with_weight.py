@@ -6,6 +6,14 @@ Given a 0-indexed array of positive integers w where w[i] describes the weight
 of the ith index, implement pickIndex() which randomly picks an index in the
 range [0, len(w) - 1] with probability w[i] / sum(w).
 
+Ex1:
+Input: w = [1]; pickIndex()
+Output: 0
+
+Ex2:
+Input: w = [1,3]; pickIndex() x N
+Output: index 1 about 75% of the time, index 0 about 25% of the time
+
 Approaches:
     1. Solution  - Prefix sum + binary search.
                    Init: O(n) time, O(n) space.
@@ -122,20 +130,22 @@ class Solution2:
 
 
 if __name__ == "__main__":
-    w = [1, 3, 5, 7, 9, 11]
-    # solution = Solution(w)
-    # print(solution.pickIndex())
-    # print(solution.pickIndex())
-    # print(solution.pickIndex())
-    # print(solution.pickIndex())
-    # print(solution.pickIndex())
-    # print(solution.pickIndex())
+    import contextlib
+    import io
 
+    w = [1, 3, 5, 7, 9, 11]
+
+    prefix_solution = Solution(w)
+    seen = set()
+    for _ in range(500):
+        idx = prefix_solution.pickIndex()
+        assert 0 <= idx < len(w)
+        seen.add(idx)
+    assert seen == set(range(len(w)))
+
+    # Solution2 zeroes out each picked index (follow-up 2).
     seg_solution = Solution2(w)
-    print(seg_solution.pickIndex())
-    print(seg_solution.pickIndex())
-    print(seg_solution.pickIndex())
-    print(seg_solution.pickIndex())
-    print(seg_solution.pickIndex())
-    print(seg_solution.pickIndex())
-    # print(seg_solution.pickIndex())
+    with contextlib.redirect_stdout(io.StringIO()):
+        picked = [seg_solution.pickIndex() for _ in range(len(w))]
+    assert all(-1 <= i < len(w) for i in picked)
+    print("All tests passed.")

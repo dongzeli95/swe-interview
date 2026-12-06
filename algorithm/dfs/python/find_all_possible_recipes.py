@@ -1,10 +1,26 @@
 """
-Find All Possible Recipes from Given Supplies
+LeetCode 2115: Find All Possible Recipes from Given Supplies
 https://leetcode.com/problems/find-all-possible-recipes-from-given-supplies/
 
+Given recipes[i] with ingredients[i] (ingredients may themselves be recipes) and
+the initial supplies (infinite quantity each), return all recipes that can be
+created, in any order. Two recipes may contain each other in their ingredients.
+
+Ex1:
+Input: recipes = ["bread"], ingredients = [["yeast","flour"]], supplies = ["yeast","flour","corn"]
+Output: ["bread"]
+
+Ex2:
+Input: recipes = ["bread","sandwich"], ingredients = [["yeast","flour"],["bread","meat"]], supplies = ["yeast","flour","meat"]
+Output: ["bread","sandwich"]
+
+Ex3:
+Input: recipes = ["bread","sandwich","burger"], ingredients = [["yeast","flour"],["bread","meat"],["sandwich","meat","bread"]], supplies = ["yeast","flour","meat"]
+Output: ["bread","sandwich","burger"]
+
 Approaches:
-  1. DFS with memoization + cycle detection via visiting set.
-     Time: O(recipes * ingredients), Space: O(recipes * ingredients + supplies)
+    1. DFS with memoization + cycle detection via a visiting set.
+       Time: O(recipes * ingredients), Space: O(recipes * ingredients + supplies).
 """
 
 from typing import Dict, List, Set
@@ -73,3 +89,16 @@ def findAllRecipes(
             res.append(recipes[i])
 
     return res
+
+
+if __name__ == "__main__":
+    assert findAllRecipes(["bread"], [["yeast", "flour"]], ["yeast", "flour", "corn"]) == ["bread"]
+    assert findAllRecipes(
+        ["bread", "sandwich"], [["yeast", "flour"], ["bread", "meat"]], ["yeast", "flour", "meat"]
+    ) == ["bread", "sandwich"]
+    assert findAllRecipes(
+        ["bread", "sandwich", "burger"],
+        [["yeast", "flour"], ["bread", "meat"], ["sandwich", "meat", "bread"]],
+        ["yeast", "flour", "meat"],
+    ) == ["bread", "sandwich", "burger"]
+    print("All tests passed.")

@@ -1,7 +1,20 @@
 """
-LeetCode 50: Pow(x, n) - https://leetcode.com/problems/powx-n/
+LeetCode 50: Pow(x, n)
+https://leetcode.com/problems/powx-n/
 
 Implement pow(x, n), which calculates x raised to the power n.
+
+Ex1:
+Input: x = 2.00000, n = 10
+Output: 1024.00000
+
+Ex2:
+Input: x = 2.10000, n = 3
+Output: 9.26100
+
+Ex3:
+Input: x = 2.00000, n = -2
+Output: 0.25000
 
 Approaches:
     1. pow / powHelper - Recursive fast exponentiation with memoization.
@@ -62,12 +75,18 @@ def powIterative(x: float, n: int) -> float:
 
 
 if __name__ == "__main__":
-    print(pow(2.00000, 10))           # 1024
-    print(powIterative(2.00000, 10))  # 1024
-    print(pow(2.10000, 3))            # 9.261
-    print(powIterative(2.10000, 3))   # 9.261
-    print(pow(2.00000, -2))           # 0.25
-    print(powIterative(2.00000, -2))  # 0.25
+    def close(a, b):
+        return abs(a - b) < 1e-9 * max(1.0, abs(b))
 
-    print(pow(1.00000, -2147483648))
-    print(powIterative(1.00000, -2147483648))
+    # The memo `m` is keyed by n only, so reset it between different x values.
+    for f in (pow, powIterative):
+        m.clear()
+        assert close(f(2.0, 10), 1024.0)
+        m.clear()
+        assert close(f(2.1, 3), 9.261)
+        m.clear()
+        assert close(f(2.0, -2), 0.25)
+        m.clear()
+        assert f(1.0, -2147483648) == 1.0
+        assert f(5.0, 0) == 1.0
+    print("All tests passed.")

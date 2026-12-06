@@ -1,15 +1,27 @@
 """
-Basic Calculator II
+LeetCode 227: Basic Calculator II
 https://leetcode.com/problems/basic-calculator-ii/
 
 Given a string s which represents an expression, evaluate this expression
-and return its value. Integer division truncates toward zero.
+and return its value. Integer division truncates toward zero. The expression
+contains non-negative integers, '+', '-', '*', '/' and spaces.
+
+Ex1:
+Input: s = "3+2*2"
+Output: 7
+
+Ex2:
+Input: s = " 3/2 "
+Output: 1
+
+Ex3:
+Input: s = " 3+5 / 2 "
+Output: 5
 
 Approaches:
-    1. calculate  - Stack-based evaluation. Time: O(n), Space: O(n).
-    2. calculate2 - Running result with two accumulators. Time: O(n), Space: O(1).
+    1. calculate: Stack-based evaluation. Time: O(n), Space: O(n).
+    2. calculate2: Running result with two accumulators. Time: O(n), Space: O(1).
 """
-
 
 # Time: O(n), Space: O(n)
 def calculate(s: str) -> int:
@@ -75,7 +87,9 @@ def calculate2(s: str) -> int:
 
 
 if __name__ == "__main__":
-    print(calculate2("3+2*2"))      # 7
-    print(calculate2(" 3/2 "))      # 1
-    print(calculate2(" 3+5 / 2"))   # 5
-    print(calculate2("1-1+1"))      # 1
+    for f in (calculate, calculate2):
+        assert f("3+2*2") == 7
+        assert f(" 3/2 ") == 1
+        assert f(" 3+5 / 2") == 5
+        assert f("1-1+1") == 1
+    print("All tests passed.")

@@ -1,17 +1,54 @@
 """
-Smallest Number in Infinite Set
-https://leetcode.com/problems/smallest-number-in-infinite-set
+LeetCode 2336: Smallest Number in Infinite Set
+https://leetcode.com/problems/smallest-number-in-infinite-set/
+
+You have a set which contains all positive integers [1, 2, 3, 4, 5, ...].
+Implement SmallestInfiniteSet with popSmallest(), which removes and returns
+the smallest integer in the set, and addBack(num), which adds a positive
+integer num back into the set if it is not already there.
+
+Ex1:
+Input: addBack(2), popSmallest(), popSmallest(), popSmallest(), addBack(1),
+       popSmallest(), popSmallest(), popSmallest()
+Output: (none), 1, 2, 3, (none), 1, 4, 5
 
 Approaches:
-1. SmallestInfiniteSetAddBackWithPQ - Min-heap tracks addBack candidates below currMin.
-   n = number of addBack, m = number of popSmallest.
-   Time: O((m+n)*log(n)), Space: O(n)
-2. SmallestInfiniteSet - Two sorted sets: popSet (already popped) and backSet (added back).
-   Time: O((m+n)*log(m+n)), Space: O(m+n)
+    1. SmallestInfiniteSetAddBackWithPQ: min-heap tracks addBack candidates
+       below currMin. n = #addBack, m = #popSmallest.
+       Time: O((m+n)*log(n)), Space: O(n).
+    2. SmallestInfiniteSet: two sorted sets, popSet (already popped) and
+       backSet (added back). Time: O((m+n)*log(m+n)), Space: O(m+n).
 """
-
 import heapq
-from sortedcontainers import SortedSet
+try:
+    from sortedcontainers import SortedSet
+except ImportError:  # minimal bisect-based fallback so the file runs standalone
+    import bisect
+
+    class SortedSet:
+        def __init__(self):
+            self._a = []
+
+        def add(self, v):
+            i = bisect.bisect_left(self._a, v)
+            if i == len(self._a) or self._a[i] != v:
+                self._a.insert(i, v)
+
+        def remove(self, v):
+            i = bisect.bisect_left(self._a, v)
+            if i == len(self._a) or self._a[i] != v:
+                raise KeyError(v)
+            del self._a[i]
+
+        def __contains__(self, v):
+            i = bisect.bisect_left(self._a, v)
+            return i < len(self._a) and self._a[i] == v
+
+        def __getitem__(self, i):
+            return self._a[i]
+
+        def __len__(self):
+            return len(self._a)
 
 
 # Priority queue on addBack operation.
@@ -101,4 +138,4 @@ if __name__ == "__main__":
     assert s_pq.popSmallest() == 4
     assert s_pq.popSmallest() == 5
 
-    print("All tests passed")
+    print("All tests passed.")

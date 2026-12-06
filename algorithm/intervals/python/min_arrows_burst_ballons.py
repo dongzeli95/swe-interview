@@ -1,13 +1,29 @@
 """
-Minimum Number of Arrows to Burst Balloons
-https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons
+LeetCode 452: Minimum Number of Arrows to Burst Balloons
+https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/
+
+Balloons are spread on the XY-plane; points[i] = [xstart, xend] is a balloon
+whose horizontal diameter stretches between xstart and xend. An arrow shot
+vertically from x bursts every balloon with xstart <= x <= xend. Return the
+minimum number of arrows that must be shot to burst all balloons.
+
+Ex1:
+Input: points = [[10,16],[2,8],[1,6],[7,12]]
+Output: 2
+
+Ex2:
+Input: points = [[1,2],[3,4],[5,6],[7,8]]
+Output: 4
+
+Ex3:
+Input: points = [[1,2],[2,3],[3,4],[4,5]]
+Output: 2
 
 Approaches:
-1. findMinArrowShots: sort by start (tie-break by end), sweep and keep the
-   running intersection of overlapping intervals.
-   Time: O(n log n), Space: O(1).
+    1. findMinArrowShots: sort by start (tie-break by end), sweep and keep the
+       running intersection of overlapping intervals.
+       Time: O(n log n), Space: O(1).
 """
-
 from typing import List
 
 
@@ -37,14 +53,7 @@ def findMinArrowShots(points: List[List[int]]) -> int:
 
 
 if __name__ == "__main__":
-    points = [[10, 16], [2, 8], [1, 6], [7, 12]]
-    res = findMinArrowShots(points)
-    assert res == 2, res
-
-    points = [[1, 2], [3, 4], [5, 6], [7, 8]]
-    res = findMinArrowShots(points)
-    assert res == 4, res
-
-    points = [[1, 2], [2, 3], [3, 4], [4, 5]]
-    res = findMinArrowShots(points)
-    assert res == 2, res
+    assert findMinArrowShots([[10, 16], [2, 8], [1, 6], [7, 12]]) == 2
+    assert findMinArrowShots([[1, 2], [3, 4], [5, 6], [7, 8]]) == 4
+    assert findMinArrowShots([[1, 2], [2, 3], [3, 4], [4, 5]]) == 2
+    print("All tests passed.")

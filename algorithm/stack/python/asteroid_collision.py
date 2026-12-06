@@ -1,11 +1,29 @@
 """
-Asteroid Collision (LeetCode 735)
-https://leetcode.com/problems/asteroid-collision
+LeetCode 735: Asteroid Collision
+https://leetcode.com/problems/asteroid-collision/
+
+We are given an array asteroids of integers representing asteroids in a row.
+The absolute value is the size, the sign is the direction (positive = right,
+negative = left). All move at the same speed. When two meet, the smaller one
+explodes; if equal both explode; asteroids moving the same direction never meet.
+Return the state of the asteroids after all collisions.
+
+Ex1:
+Input: asteroids = [5,10,-5]
+Output: [5,10]
+
+Ex2:
+Input: asteroids = [8,-8]
+Output: []
+
+Ex3:
+Input: asteroids = [10,2,-5]
+Output: [10]
 
 Approaches:
-1. asteroidCollision: Stack-based simulation. For each incoming asteroid,
-   resolve collisions against the top of the result stack until stable.
-   Time: O(n), Space: O(n).
+    1. asteroidCollision: Stack-based simulation. For each incoming asteroid,
+       resolve collisions against the top of the result stack until stable.
+       Time: O(n), Space: O(n).
 """
 
 from typing import List
@@ -61,3 +79,4 @@ if __name__ == "__main__":
     asteroids3 = [10, 2, -5]
     res3 = [10]
     assert asteroidCollision(asteroids3) == res3
+    print("All tests passed.")

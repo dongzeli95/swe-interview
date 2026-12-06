@@ -22,6 +22,12 @@ for (const topic of fs.readdirSync(algo, { withFileTypes: true })) {
     for (const f of fs.readdirSync(d)) if (f.endsWith(l.ext)) names.add(f.slice(0, -l.ext.length));
   }
   for (const name of names) {
+    // Hand-written study notes (prose beyond code fences) are kept as-is.
+    const mdFile = path.join(tdir, "md", name + ".md");
+    if (fs.existsSync(mdFile)) {
+      const prose = fs.readFileSync(mdFile, "utf8").replace(/```[\s\S]*?```/g, "").replace(/\s+/g, "");
+      if (prose.length > 200) continue;
+    }
     const blocks = [];
     for (const l of LANGS) {
       const f = path.join(tdir, l.dir, name + l.ext);

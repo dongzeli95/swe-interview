@@ -1,5 +1,5 @@
 """
-Check if a Parentheses String Can Be Valid
+LeetCode 2116: Check if a Parentheses String Can Be Valid
 https://leetcode.com/problems/check-if-a-parentheses-string-can-be-valid/
 
 Given a parentheses string s and a binary string locked of the same length n.
@@ -7,12 +7,24 @@ For each index i, if locked[i] == '1' the character s[i] is fixed; if '0' we may
 change s[i] to '(' or ')'. Return True iff s can be made a valid parentheses
 string.
 
+Ex1:
+Input: s = "))()))", locked = "010100"
+Output: true
+
+Ex2:
+Input: s = "()()", locked = "0000"
+Output: true
+
+Ex3:
+Input: s = ")", locked = "0"
+Output: false
+
 Approaches:
-    1. canBeValid            — Stack-based tracking of '(' positions and unlocked
-                               ("star") positions. Time O(n), Space O(n).
-    2. canBeValid2 / check   — Two-pass counting: sweep left-to-right ensuring no
-                               orphan ')', then right-to-left ensuring no orphan
-                               '('. Time O(n), Space O(1).
+    1. canBeValid: Stack-based tracking of '(' positions and unlocked
+       ("star") positions. Time: O(n), Space: O(n).
+    2. canBeValid2 / check: Two-pass counting: sweep left-to-right ensuring no
+       orphan ')', then right-to-left ensuring no orphan '('.
+       Time: O(n), Space: O(1).
 """
 
 from typing import List
@@ -86,3 +98,11 @@ def canBeValid2(s: str, locked: str) -> bool:
     s = s[::-1]
     locked = locked[::-1]
     return check(s, locked, '(')
+
+
+if __name__ == "__main__":
+    for f in (canBeValid, canBeValid2):
+        assert f("))()))", "010100") is True
+        assert f("()()", "0000") is True
+        assert f(")", "0") is False
+    print("All tests passed.")

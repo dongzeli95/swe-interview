@@ -1,12 +1,26 @@
 """
-LeetCode: Total Cost to Hire K Workers
-https://leetcode.com/problems/total-cost-to-hire-k-workers
+LeetCode 2462: Total Cost to Hire K Workers
+https://leetcode.com/problems/total-cost-to-hire-k-workers/
+
+You are given costs where costs[i] is the cost of hiring the i-th worker, and
+integers k and candidates. Hire exactly k workers in k sessions; in each
+session choose the worker with the lowest cost from either the first
+`candidates` or the last `candidates` workers still available (ties broken by
+smallest index). Return the total cost to hire exactly k workers.
+
+Ex1:
+Input: costs = [17,12,10,2,7,2,11,20,8], k = 3, candidates = 4
+Output: 11
+
+Ex2:
+Input: costs = [1,2,4,1], k = 3, candidates = 3
+Output: 4
 
 Approaches:
-1. Single min-heap with (cost, index) tuples over the two candidate windows.
-   Time: O((candidates + k) * log(candidates)), Space: O(candidates)
+    1. Single min-heap with (cost, index) tuples over the two candidate
+       windows. C = candidates, K = workers to hire.
+       Time: O((C + K) * log C), Space: O(C).
 """
-
 import heapq
 from typing import List
 
@@ -80,4 +94,4 @@ if __name__ == "__main__":
     res = totalCost(costs, k, candidates)
     assert res == 829, res
 
-    print("All tests passed!")
+    print("All tests passed.")

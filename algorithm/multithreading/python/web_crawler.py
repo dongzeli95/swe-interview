@@ -1,5 +1,24 @@
 """
 LeetCode 1242: Web Crawler Multithreaded
+https://leetcode.com/problems/web-crawler-multithreaded/
+
+Given a start URL and an HtmlParser, crawl every link that shares the same
+hostname as the start URL, using multiple threads. Return all URLs found.
+
+Ex1:
+Input: urls = ["http://news.yahoo.com", "http://news.yahoo.com/news",
+               "http://news.yahoo.com/news/topics/", "http://news.google.com"],
+       edges = [[0,2],[2,1],[3,2],[3,1],[3,0]],
+       startUrl = "http://news.yahoo.com/news/topics/"
+Output: ["http://news.yahoo.com", "http://news.yahoo.com/news",
+         "http://news.yahoo.com/news/topics/"]
+
+Ex2:
+Input: urls = ["http://news.yahoo.com", "http://news.yahoo.com/news",
+               "http://news.yahoo.com/news/topics/", "http://news.google.com"],
+       edges = [[0,2],[2,1],[3,2],[3,1],[3,0]],
+       startUrl = "http://news.google.com"
+Output: ["http://news.google.com"]
 
 Mirrors algorithm/multithreading/cpp/web_crawler.cpp 1-to-1.
 
@@ -131,3 +150,37 @@ class Solution:
             t.join()
 
         return list(self.visited)
+
+
+class _MockHtmlParser:
+    """Minimal stand-in for the judge's HtmlParser (html == the url itself)."""
+
+    def __init__(self, graph):
+        self.graph = graph
+
+    def getUrls(self, url):
+        return self.graph.get(url, [])
+
+    def fetch(self, url):
+        return url
+
+    def save(self, url, html):
+        pass
+
+    def parse(self, html):
+        return self.graph.get(html, [])
+
+
+if __name__ == "__main__":
+    a = "http://news.yahoo.com"
+    b = "http://news.yahoo.com/news"
+    c = "http://news.yahoo.com/news/topics/"
+    d = "http://news.google.com"
+    graph = {a: [c], b: [a], c: [b], d: [c, b, a]}
+
+    res = Solution().crawl(c, _MockHtmlParser(graph))
+    assert sorted(res) == sorted([a, b, c])
+
+    res = Solution().crawl(d, _MockHtmlParser(graph))
+    assert res == [d]
+    print("All tests passed.")

@@ -1,17 +1,23 @@
-"""Macro Filler.
+"""
+Macro Filler
 
-Problem: Given a set of ingredients each contributing some number of grams of
-macros per unit, a target total macro amount, and a desired macro-ratio between
+Given a set of ingredients each contributing some number of grams of macros per
+unit, a target total macro amount, and a desired macro-ratio between
 ingredients, find integer quantities per ingredient whose total macros land
 within 10g of the target and whose resulting ingredient ratio deviates least
 from the desired ratio.
 
+Ex1:
+Input: ingredients = {"chicken breast": 2.33, "shrimp": 2.4, "beef": 3.07},
+       ratios = {"chicken breast": 4, "shrimp": 4, "beef": 2}, target = 140
+Output: a dict of integer quantities per ingredient (one key per ingredient)
+
 Approaches:
     1. Backtracking enumeration + deviation scoring.
-       - Enumerate all integer-multiplier combinations that get within 10g of
-         target via DFS (helper), then pick the combination whose actual
-         ingredient ratio minimizes L1 deviation from the desired ratio.
-       - Time: O(product of per-ingredient multiplier ranges); Space: O(n * #combos).
+       Enumerate all integer-multiplier combinations that get within 10g of
+       target via DFS (helper), then pick the combination whose actual
+       ingredient ratio minimizes L1 deviation from the desired ratio.
+       Time: O(product of per-ingredient multiplier ranges), Space: O(n * #combos).
 """
 
 from typing import Dict, List
@@ -104,3 +110,5 @@ if __name__ == "__main__":
     for name, qty in res.items():
         print(f"{name}: {qty}")
     print()
+    assert set(res) == set(ingredients)
+    print("All tests passed.")

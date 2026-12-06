@@ -1,10 +1,18 @@
 """
-Binary Tree Vertical Order Traversal
-https://leetcode.com/problems/binary-tree-vertical-order-traversal/description/
+LeetCode 314: Binary Tree Vertical Order Traversal
+https://leetcode.com/problems/binary-tree-vertical-order-traversal/
 
 Given the root of a binary tree, return the vertical order traversal of its
 nodes' values (from top to bottom, column by column). If two nodes are in the
 same row and column, the order should be from left to right.
+
+Ex1:
+Input: root = [3,9,20,null,null,15,7]
+Output: [[9],[3,15],[20],[7]]
+
+Ex2:
+Input: root = [3,9,8,4,0,1,7]
+Output: [[4],[9],[3,0,1],[8],[7]]
 
 Approaches:
     1. verticalOrder: BFS with (node, column) pairs, tracking min/max column.
@@ -54,22 +62,17 @@ def verticalOrder(root: Optional[TreeNode]) -> List[List[int]]:
 
 
 if __name__ == "__main__":
-    root = TreeNode(3)
-    root.left = TreeNode(9)
-    root.right = TreeNode(20)
-    root.right.left = TreeNode(15)
-    root.right.right = TreeNode(7)
-    res = verticalOrder(root)
-    for nums in res:
-        print(" ".join(str(x) for x in nums))
+    def build(vals):
+        nodes = [None if v is None else TreeNode(v) for v in vals]
+        kids = iter(nodes[1:])
+        for n in nodes:
+            if n is None:
+                continue
+            n.left = next(kids, None)
+            n.right = next(kids, None)
+        return nodes[0] if nodes else None
 
-    root2 = TreeNode(3)
-    root2.left = TreeNode(9)
-    root2.right = TreeNode(8)
-    root2.left.left = TreeNode(4)
-    root2.left.right = TreeNode(0)
-    root2.right.left = TreeNode(1)
-    root2.right.right = TreeNode(7)
-    res2 = verticalOrder(root2)
-    for nums in res2:
-        print(" ".join(str(x) for x in nums))
+    assert verticalOrder(build([3, 9, 20, None, None, 15, 7])) == [[9], [3, 15], [20], [7]]
+    assert verticalOrder(build([3, 9, 8, 4, 0, 1, 7])) == [[4], [9], [3, 0, 1], [8], [7]]
+    assert verticalOrder(None) == []
+    print("All tests passed.")

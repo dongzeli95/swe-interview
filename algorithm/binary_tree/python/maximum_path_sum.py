@@ -1,11 +1,19 @@
 """
-Binary Tree Maximum Path Sum
-https://leetcode.com/problems/binary-tree-maximum-path-sum/description/
+LeetCode 124: Binary Tree Maximum Path Sum
+https://leetcode.com/problems/binary-tree-maximum-path-sum/
 
 A path in a binary tree is a sequence of nodes where each pair of adjacent
 nodes has an edge connecting them. A node can appear in the sequence at
 most once. The path does not need to pass through the root. Return the
 maximum path sum of any non-empty path.
+
+Ex1:
+Input: root = [1,2,3]
+Output: 6
+
+Ex2:
+Input: root = [-10,9,20,null,null,15,7]
+Output: 42
 
 Approaches:
     1. Recursive DFS with a running maximum tracked via a mutable holder
@@ -58,3 +66,4 @@ if __name__ == "__main__":
     root.right.left = TreeNode(15)
     root.right.right = TreeNode(7)
     assert maxPathSum(root) == 42
+    print("All tests passed.")

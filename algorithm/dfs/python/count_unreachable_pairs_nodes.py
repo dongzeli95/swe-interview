@@ -1,11 +1,23 @@
 """
-Count Unreachable Pairs of Nodes in an Undirected Graph
+LeetCode 2316: Count Unreachable Pairs of Nodes in an Undirected Graph
 https://leetcode.com/problems/count-unreachable-pairs-of-nodes-in-an-undirected-graph/
 
+You are given an integer n and an undirected graph with n nodes numbered 0..n-1,
+described by edges[i] = [ai, bi]. Return the number of pairs of different nodes
+that are unreachable from each other.
+
+Ex1:
+Input: n = 3, edges = [[0,1],[0,2],[1,2]]
+Output: 0
+
+Ex2:
+Input: n = 7, edges = [[0,2],[0,5],[2,4],[1,6],[5,4]]
+Output: 14
+
 Approaches:
-    1. DFS to find each connected component's size, then multiply component
-       size by remaining nodes to accumulate unreachable pairs.
-       Time: O(n + e), Space: O(n + e)
+    1. DFS component sizes: find each connected component's size, then multiply
+       component size by remaining nodes to accumulate unreachable pairs.
+       Time: O(n + e), Space: O(n + e).
 """
 
 from collections import defaultdict
@@ -53,3 +65,4 @@ if __name__ == "__main__":
     n = 7
     edges = [[0, 2], [0, 5], [2, 4], [1, 6], [5, 4]]
     assert countPairs(n, edges) == 14
+    print("All tests passed.")

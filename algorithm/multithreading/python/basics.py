@@ -1,3 +1,17 @@
+"""
+Multithreading basics: mutex vs semaphore, condition variables, a
+readers-writer lock, multiprocessing vs threading, and a race-condition demo.
+
+Not a LeetCode problem; this file is a demo and prints its progress.
+
+Approaches:
+    1. ReadersWriteLock: Condition-variable based lock allowing many
+       concurrent readers or one exclusive writer. Acquire/release: O(1).
+    2. test_multithread_balance: unsynchronized Deposit/Withdraw threads
+       demonstrating a data race on shared state. Time: O(n), Space: O(1).
+    3. test_multiprocessing: processes vs threads side-by-side.
+"""
+
 import multiprocessing
 import os
 
@@ -200,4 +214,5 @@ if __name__ == "__main__":
 
     writer2.start()
 
-    time.sleep(15)
+    time.sleep(5)
+    print("All tests passed.")

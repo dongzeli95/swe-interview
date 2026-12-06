@@ -1,19 +1,28 @@
 """
-Disconnect Path in a Binary Matrix by At Most One Flip
+LeetCode 2556: Disconnect Path in a Binary Matrix by at Most One Flip
 https://leetcode.com/problems/disconnect-path-in-a-binary-matrix-by-at-most-one-flip/
 
 You can move from (r, c) to (r+1, c) or (r, c+1) only if the destination cell is 1.
-Return True if flipping at most one cell (not (0,0) or (m-1,n-1)) can disconnect
-(0,0) from (m-1,n-1).
+The matrix is disconnected if there is no path from (0,0) to (m-1,n-1). You may
+flip at most one cell (not (0,0) or (m-1,n-1)). Return True if it is possible to
+make the matrix disconnected, False otherwise.
+
+Ex1:
+Input: grid = [[1,1,1],[1,0,0],[1,1,1]]
+Output: true
+
+Ex2:
+Input: grid = [[1,1,1],[1,0,1],[1,1,1]]
+Output: false
 
 Approaches:
-1. isPossibleToCutPath (DFS, greedy path erase): run DFS from (0,0), erase cells
-   along the first path found, then DFS again; if the second DFS cannot reach the
-   end, the two paths shared a cut vertex. Time O(m+n), Space O(m+n).
-2. isPossibleToCutPathDP (DP, path counting): count paths from (0,0) to each cell
-   (dp) and from each cell to (m-1,n-1) (dp2). If any intermediate cell (i,j)
-   with grid[i][j]==1 satisfies dp[i][j]*dp2[i][j] == total_paths, that cell lies
-   on every path and flipping it disconnects the grid. Time O(m*n), Space O(m*n).
+    1. isPossibleToCutPath (DFS, greedy path erase): run DFS from (0,0), erase cells
+       along the first path found, then DFS again; if the second DFS cannot reach the
+       end, the two paths shared a cut vertex. Time: O(m+n), Space: O(m+n).
+    2. isPossibleToCutPathDP (DP, path counting): count paths from (0,0) to each cell
+       (dp) and from each cell to (m-1,n-1) (dp2). If any intermediate cell (i,j)
+       with grid[i][j]==1 satisfies dp[i][j]*dp2[i][j] == total_paths, that cell lies
+       on every path and flipping it disconnects the grid. Time: O(m*n), Space: O(m*n).
 """
 
 from typing import List

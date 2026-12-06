@@ -1,9 +1,20 @@
 """
-Find the Highest Altitude
-https://leetcode.com/problems/find-the-highest-altitude
+LeetCode 1732: Find the Highest Altitude
+https://leetcode.com/problems/find-the-highest-altitude/
+
+A biker starts at altitude 0. Given gain[i], the net altitude gain between
+points i and i + 1, return the highest altitude reached.
+
+Ex1:
+Input: gain = [-5,1,5,0,-7]
+Output: 1
+
+Ex2:
+Input: gain = [-4,-3,-2,-1,4,3,2]
+Output: 0
 
 Approaches:
-1. largestAltitude: Running prefix sum, track max. Time: O(n), Space: O(1).
+    1. largestAltitude: Running prefix sum, track max. Time: O(n), Space: O(1).
 """
 
 from typing import List
@@ -28,3 +39,4 @@ if __name__ == "__main__":
 
     gain2 = [-4, -3, -2, -1, 4, 3, 2]
     assert largestAltitude(gain2) == 0
+    print("All tests passed.")

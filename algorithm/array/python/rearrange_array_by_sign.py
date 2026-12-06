@@ -1,10 +1,23 @@
 """
-Rearrange Array Elements By Sign
+LeetCode 2149: Rearrange Array Elements by Sign
 https://leetcode.com/problems/rearrange-array-elements-by-sign/
 
+Given a 0-indexed integer array nums of even length consisting of an equal
+number of positive and negative integers, rearrange the elements so that every
+consecutive pair has opposite signs, the order of same-sign elements is
+preserved, and the array begins with a positive integer.
+
+Ex1:
+Input: nums = [3,1,-2,-5,2,-4]
+Output: [3,-2,1,-5,2,-4]
+
+Ex2:
+Input: nums = [-1,1]
+Output: [1,-1]
+
 Approaches:
-1. rearrangeArray: Split into positives and negatives, then interleave.
-   Time: O(n), Space: O(n)
+    1. rearrangeArray: Split into positives and negatives, then interleave.
+       Time: O(n), Space: O(n).
 """
 
 from typing import List
@@ -39,10 +52,6 @@ def rearrangeArray(nums: List[int]) -> List[int]:
 
 
 if __name__ == "__main__":
-    nums = [3, 1, -2, -5, 2, -4]
-    # res = rearrangeArray(nums)
-    # print(" ".join(str(x) for x in res))
-
-    nums2 = [28, -41, 22, -8, -37, 46, 35, -9, 18, -6, 19, -26, -37, -10, -9, 15, 14, 31]
-    res2 = rearrangeArray(nums2)
-    print(" ".join(str(x) for x in res2))
+    assert rearrangeArray([3, 1, -2, -5, 2, -4]) == [3, -2, 1, -5, 2, -4]
+    assert rearrangeArray([-1, 1]) == [1, -1]
+    print("All tests passed.")

@@ -1,9 +1,24 @@
 """
-Count Fertile Pyramids in a Land
+LeetCode 2088: Count Fertile Pyramids in a Land
 https://leetcode.com/problems/count-fertile-pyramids-in-a-land/
 
-Given a 0-indexed m x n binary matrix grid representing farmland, return the
-total number of pyramidal and inverse pyramidal plots that can be found.
+Given a 0-indexed m x n binary matrix grid (1 = fertile, 0 = barren), return the
+total number of pyramidal and inverse pyramidal plots that can be found. A
+pyramid has height h > 1 with apex (r, c) covering cells (i, j) where
+r <= i <= r+h-1 and c-(i-r) <= j <= c+(i-r), all fertile; an inverse pyramid is
+the vertical mirror image (apex at the bottom).
+
+Ex1:
+Input: grid = [[0,1,1,0],[1,1,1,1]]
+Output: 2
+
+Ex2:
+Input: grid = [[1,1,1],[1,1,1]]
+Output: 2
+
+Ex3:
+Input: grid = [[1,1,1,1,0],[1,1,1,1,1],[1,1,1,1,1],[0,1,0,0,1]]
+Output: 13
 
 Key insight:
 A pyramid of height h at (r, c) can be seen as two joint pyramids of height
@@ -17,9 +32,9 @@ inverse pyramid case; reversing the rows and running it again counts the
 simple pyramids.
 
 Approaches:
-  1. Solution.countPyramids - DP in place, O(m*n) time, O(1) extra space
-     (mutates grid). Counts inverse pyramids, then reverses rows and counts
-     the simple pyramids on the reversed grid.
+    1. Solution.countPyramids: in-place DP. Counts inverse pyramids, then
+       reverses rows and counts the simple pyramids on the reversed grid.
+       Time: O(m*n), Space: O(1) extra (mutates grid).
 """
 
 from typing import List
@@ -45,3 +60,10 @@ class Solution:
         grid.reverse()
         ans += self.count(grid)  # counts simple pyramids after reversing rows.
         return ans
+
+
+if __name__ == "__main__":
+    assert Solution().countPyramids([[0, 1, 1, 0], [1, 1, 1, 1]]) == 2
+    assert Solution().countPyramids([[1, 1, 1], [1, 1, 1]]) == 2
+    assert Solution().countPyramids([[1, 1, 1, 1, 0], [1, 1, 1, 1, 1], [1, 1, 1, 1, 1], [0, 1, 0, 0, 1]]) == 13
+    print("All tests passed.")
