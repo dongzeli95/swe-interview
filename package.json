@@ -1,0 +1,12 @@
+{
+  "name": "swe-interview",
+  "private": true,
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "serve": "honkit serve . _book"
+  },
+  "devDependencies": {
+    "honkit": "^6.0.0",
+    "pagefind": "^1.6.0"
+  }
+}

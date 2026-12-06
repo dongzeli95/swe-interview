@@ -6,3 +6,5 @@
 **/__pycache__/
 *.pyc
 .gstack/
+
+node_modules
