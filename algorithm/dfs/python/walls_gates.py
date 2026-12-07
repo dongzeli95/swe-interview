@@ -1,6 +1,6 @@
 """
-Walls and Gates (LeetCode 286)
-https://leetcode.com/problems/walls-and-gates/description/
+LeetCode 286: Walls and Gates
+https://leetcode.com/problems/walls-and-gates/
 
 You are given an m x n grid `rooms` with values:
     -1  : wall/obstacle
@@ -9,6 +9,14 @@ You are given an m x n grid `rooms` with values:
 
 Fill each empty room with the distance to its nearest gate. If a room cannot
 reach any gate, leave it as INF.
+
+Ex1:
+Input: rooms = [[INF,-1,0,INF],[INF,INF,INF,-1],[INF,-1,INF,-1],[0,-1,INF,INF]]
+Output: [[3,-1,0,1],[2,2,1,-1],[1,-1,2,-1],[0,-1,3,4]]
+
+Ex2:
+Input: rooms = [[-1]]
+Output: [[-1]]
 
 Approaches:
     1. DFS from every gate. For each gate cell, run a DFS that walks into
@@ -42,3 +50,15 @@ def dfs(rooms: List[List[int]], i: int, j: int, val: int) -> None:
     dfs(rooms, i - 1, j, val + 1)
     dfs(rooms, i, j + 1, val + 1)
     dfs(rooms, i, j - 1, val + 1)
+
+
+if __name__ == "__main__":
+    INF = 2147483647
+    rooms = [[INF, -1, 0, INF], [INF, INF, INF, -1], [INF, -1, INF, -1], [0, -1, INF, INF]]
+    wallsAndGates(rooms)
+    assert rooms == [[3, -1, 0, 1], [2, 2, 1, -1], [1, -1, 2, -1], [0, -1, 3, 4]]
+
+    rooms = [[-1]]
+    wallsAndGates(rooms)
+    assert rooms == [[-1]]
+    print("All tests passed.")

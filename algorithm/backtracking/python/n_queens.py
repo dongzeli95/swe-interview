@@ -1,25 +1,25 @@
-# https://leetcode.com/problems/n-queens/
+"""
+LeetCode 51: N-Queens
+https://leetcode.com/problems/n-queens/
 
-# The n-queens puzzle is the problem of placing n queens on an n x n chessboard such that no two queens attack each other.
+The n-queens puzzle is the problem of placing n queens on an n x n chessboard
+such that no two queens attack each other. Given an integer n, return all
+distinct solutions to the n-queens puzzle. You may return the answer in any
+order. Each solution contains a distinct board configuration where 'Q' and '.'
+indicate a queen and an empty space, respectively.
 
-# Given an integer n, return all distinct solutions to the n-queens puzzle. 
-# You may return the answer in any order.
+Ex1:
+Input: n = 4
+Output: [[".Q..","...Q","Q...","..Q."],["..Q.","Q...","...Q",".Q.."]]
 
-# Each solution contains a distinct board configuration of the n-queens' placement, where 'Q' and '.' both indicate a queen and an empty space, respectively.
+Ex2:
+Input: n = 1
+Output: [["Q"]]
 
-# Ex1:
-# Input: n = 4
-# Output: [[".Q..","...Q","Q...","..Q."],["..Q.","Q...","...Q",".Q.."]]
-# Explanation: There exist two distinct solutions to the 4-queens puzzle as shown above
-
-# Ex2:
-# Input: n = 1
-# Output: [["Q"]]
-
-# Q...
-# ...Q
-# .Q..
-# ..Q.
+Approaches:
+    1. DFS row by row with a boolean mark matrix of invalidated cells.
+       Time: O(N!), Space: O(N^2).
+"""
 
 import copy
 
@@ -71,10 +71,11 @@ def solveNQueens(n):
     dfs(n, 0, board, mark, res)
     return res
 
-def main():
-    # test case
-    print(solveNQueens(4))
-    print(solveNQueens(1))
 
 if __name__ == "__main__":
-    main()
+    res = solveNQueens(4)
+    assert sorted(res) == [["..Q.", "Q...", "...Q", ".Q.."],
+                           [".Q..", "...Q", "Q...", "..Q."]]
+    assert solveNQueens(1) == [["Q"]]
+    assert len(solveNQueens(6)) == 4
+    print("All tests passed.")

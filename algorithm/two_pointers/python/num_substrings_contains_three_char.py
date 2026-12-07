@@ -1,14 +1,25 @@
 """
-Number of Substrings Containing All Three Characters
+LeetCode 1358: Number of Substrings Containing All Three Characters
 https://leetcode.com/problems/number-of-substrings-containing-all-three-characters/
 
 Given a string s consisting only of characters 'a', 'b', and 'c', return the
 number of substrings containing at least one occurrence of all three
 characters.
 
+Ex1:
+Input: s = "abcabc"
+Output: 10
+
+Ex2:
+Input: s = "aaacb"
+Output: 3
+
+Ex3:
+Input: s = "abc"
+Output: 1
+
 Approaches:
-    1. Sliding window with two pointers (char count map).
-       Time: O(n), Space: O(1)
+    1. Sliding window with two pointers (char count map). Time: O(n), Space: O(1).
 """
 
 
@@ -47,11 +58,7 @@ def numberOfSubstrings(s: str) -> int:
 
 
 if __name__ == "__main__":
-    s = "abcabc"
-    print(numberOfSubstrings(s))
-
-    s = "aaacb"
-    print(numberOfSubstrings(s))
-
-    s = "abc"
-    print(numberOfSubstrings(s))
+    assert numberOfSubstrings("abcabc") == 10
+    assert numberOfSubstrings("aaacb") == 3
+    assert numberOfSubstrings("abc") == 1
+    print("All tests passed.")

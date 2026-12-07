@@ -1,10 +1,29 @@
 """
-Koko Eating Bananas — https://leetcode.com/problems/koko-eating-bananas
+LeetCode 875: Koko Eating Bananas
+https://leetcode.com/problems/koko-eating-bananas/
+
+Koko loves to eat bananas. There are n piles of bananas, the i-th pile has
+piles[i] bananas. The guards will come back in h hours. Each hour Koko picks
+one pile and eats k bananas from it (or the whole pile if it has fewer, and
+then eats no more that hour). Return the minimum integer k such that she can
+eat all the bananas within h hours.
+
+Ex1:
+Input: piles = [3,6,7,11], h = 8
+Output: 4
+
+Ex2:
+Input: piles = [30,11,23,4,20], h = 5
+Output: 30
+
+Ex3:
+Input: piles = [30,11,23,4,20], h = 6
+Output: 23
 
 Approaches:
-1. minEatingSpeed: Binary search on the eating speed k in [1, max(piles)].
-   For each candidate speed, compute total hours needed and shrink the
-   search window. Time: O(n log m) where m = max(piles), Space: O(1).
+    1. minEatingSpeed: Binary search on the eating speed k in [1, max(piles)].
+       For each candidate speed, compute total hours needed and shrink the
+       search window. Time: O(n log m) where m = max(piles), Space: O(1).
 """
 
 from typing import List
@@ -61,3 +80,5 @@ if __name__ == "__main__":
     h = 968709470
     res = minEatingSpeed(piles, h)
     assert res == 1, res
+
+    print("All tests passed.")

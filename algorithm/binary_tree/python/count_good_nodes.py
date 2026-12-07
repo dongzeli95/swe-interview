@@ -1,10 +1,18 @@
 """
-Count Good Nodes in Binary Tree
-https://leetcode.com/problems/count-good-nodes-in-binary-tree
+LeetCode 1448: Count Good Nodes in Binary Tree
+https://leetcode.com/problems/count-good-nodes-in-binary-tree/
 
 Given a binary tree root, a node X is "good" if in the path from root to X
 there are no nodes with a value greater than X. Return the number of good
 nodes in the binary tree.
+
+Ex1:
+Input: root = [3,1,4,3,null,1,5]
+Output: 4
+
+Ex2:
+Input: root = [3,3,null,4,2]
+Output: 3
 
 Approaches:
 1. DFS carrying the running max down the path.
@@ -62,3 +70,4 @@ if __name__ == "__main__":
 
     root = TreeNode(1)
     assert goodNodes(root) == 1
+    print("All tests passed.")

@@ -1,9 +1,21 @@
 """
-Minimum Flips to Make a OR b Equal to c
-https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c
+LeetCode 1318: Minimum Flips to Make a OR b Equal to c
+https://leetcode.com/problems/minimum-flips-to-make-a-or-b-equal-to-c/
 
 Given 3 positive numbers a, b, and c, return the minimum number of bit flips
 required in a and b so that (a OR b) == c.
+
+Ex1:
+Input: a = 2, b = 6, c = 5
+Output: 3
+
+Ex2:
+Input: a = 4, b = 2, c = 7
+Output: 1
+
+Ex3:
+Input: a = 1, b = 2, c = 3
+Output: 0
 
 Approaches:
     1. Bit-by-bit scan comparing (a | b) against c.
@@ -51,3 +63,4 @@ if __name__ == "__main__":
     assert minFlips(1, 2, 3) == 0
     assert minFlips(8, 3, 5) == 3
     assert minFlips(2, 5, 8) == 4
+    print("All tests passed.")

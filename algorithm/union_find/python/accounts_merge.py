@@ -1,5 +1,23 @@
 """
-Accounts Merge - https://leetcode.com/problems/accounts-merge/
+LeetCode 721: Accounts Merge
+https://leetcode.com/problems/accounts-merge/
+
+Given a list of accounts where accounts[i][0] is a name and the rest are
+emails, merge accounts that share a common email (same person). Names may be
+shared by different people. Return the merged accounts as [name, sorted emails...]
+in any order.
+
+Ex1:
+Input: accounts = [["John","johnsmith@mail.com","john_newyork@mail.com"],
+                   ["John","johnsmith@mail.com","john00@mail.com"],
+                   ["Mary","mary@mail.com"],["John","johnnybravo@mail.com"]]
+Output: [["John","john00@mail.com","john_newyork@mail.com","johnsmith@mail.com"],
+         ["Mary","mary@mail.com"],["John","johnnybravo@mail.com"]]
+
+Ex2:
+Input: accounts = [["Gabe","Gabe0@m.co","Gabe3@m.co","Gabe1@m.co"],
+                   ["Kevin","Kevin3@m.co","Kevin5@m.co","Kevin0@m.co"], ...]
+Output: each account unchanged except emails sorted (no shared emails).
 
 Approaches:
 1. accountsMergeUF: Union-Find on emails. Time: O(NK * log(NK)), Space: O(NK).
@@ -116,12 +134,14 @@ if __name__ == "__main__":
         ["Mary", "mary@mail.com"],
         ["John", "johnnybravo@mail.com"],
     ]
-    result1 = accountsMergeUF(accounts1)
-    assert len(result1) == 3
-    for row in result1:
-        print(" ".join(row))
+    expected1 = [
+        ["John", "john00@mail.com", "john_newyork@mail.com", "johnsmith@mail.com"],
+        ["Mary", "mary@mail.com"],
+        ["John", "johnnybravo@mail.com"],
+    ]
+    assert sorted(accountsMergeUF(accounts1)) == sorted(expected1)
+    assert sorted(accountsMergeDFS(accounts1)) == sorted(expected1)
 
-    # Test Case 2
     accounts2 = [
         ["Gabe", "Gabe0@m.co", "Gabe3@m.co", "Gabe1@m.co"],
         ["Kevin", "Kevin3@m.co", "Kevin5@m.co", "Kevin0@m.co"],
@@ -129,8 +149,7 @@ if __name__ == "__main__":
         ["Hanzo", "Hanzo3@m.co", "Hanzo1@m.co", "Hanzo0@m.co"],
         ["Fern", "Fern5@m.co", "Fern1@m.co", "Fern0@m.co"],
     ]
-    result2 = accountsMergeUF(accounts2)
-    for row in result2:
-        print(" ".join(row))
-
-    print("All test cases passed!")
+    expected2 = [[a[0]] + sorted(a[1:]) for a in accounts2]
+    assert sorted(accountsMergeUF(accounts2)) == sorted(expected2)
+    assert sorted(accountsMergeDFS(accounts2)) == sorted(expected2)
+    print("All tests passed.")

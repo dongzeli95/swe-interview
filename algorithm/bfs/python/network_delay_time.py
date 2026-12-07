@@ -1,10 +1,26 @@
 """
-Network Delay Time
+LeetCode 743: Network Delay Time
 https://leetcode.com/problems/network-delay-time/
 
+You are given a network of n nodes labeled 1 to n and times[i] = (u, v, w), a
+directed edge from u to v taking w time. Send a signal from node k. Return the
+minimum time for all n nodes to receive the signal, or -1 if impossible.
+
+Ex1:
+Input: times = [[2,1,1],[2,3,1],[3,4,1]], n = 4, k = 2
+Output: 2
+
+Ex2:
+Input: times = [[1,2,1]], n = 2, k = 1
+Output: 1
+
+Ex3:
+Input: times = [[1,2,1]], n = 2, k = 2
+Output: -1
+
 Approaches:
-1. Dijkstra with min-heap priority queue.
-   Time: O(N + E log N), Space: O(N + E)
+    1. Dijkstra with min-heap priority queue.
+       Time: O(N + E log N), Space: O(N + E).
 """
 
 import heapq

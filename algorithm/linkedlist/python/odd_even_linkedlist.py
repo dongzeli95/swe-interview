@@ -1,9 +1,17 @@
 """
-Odd Even Linked List
-https://leetcode.com/problems/odd-even-linked-list
+LeetCode 328: Odd Even Linked List
+https://leetcode.com/problems/odd-even-linked-list/
 
 Given the head of a singly linked list, group all the nodes with odd indices
 together followed by the nodes with even indices, and return the reordered list.
+
+Ex1:
+Input: head = [1,2,3,4,5]
+Output: [1,3,5,2,4]
+
+Ex2:
+Input: head = [2,1,3,5,6,4,7]
+Output: [2,3,6,7,1,5,4]
 
 Approaches:
     1. oddEvenList: Two-pointer in-place weaving. Time O(n), Space O(1).
@@ -75,3 +83,4 @@ if __name__ == "__main__":
     res = oddEvenList(head)
     expected = create_linked_list([2, 3, 6, 7, 1, 5, 4])
     assert compare_linked_lists(res, expected)
+    print("All tests passed.")

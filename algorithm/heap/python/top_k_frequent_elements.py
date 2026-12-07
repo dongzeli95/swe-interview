@@ -1,15 +1,24 @@
 """
-Top K Frequent Elements
+LeetCode 347: Top K Frequent Elements
 https://leetcode.com/problems/top-k-frequent-elements/
 
-Given an integer array nums and an integer k, return the k most frequent elements.
-You may return the answer in any order.
+Given an integer array nums and an integer k, return the k most frequent
+elements. You may return the answer in any order.
+
+Ex1:
+Input: nums = [1,1,1,2,2,3], k = 2
+Output: [1,2]
+
+Ex2:
+Input: nums = [1], k = 1
+Output: [1]
 
 Approaches:
-1. topKFrequent          - Min-heap of size k over frequency map. Time: O(n log k), Space: O(n)
-2. topKFrequentQuickSelect - Quickselect on unique values by frequency. Time: O(n) avg, Space: O(n)
+    1. topKFrequent: min-heap of size k over frequency map.
+       Time: O(n log k), Space: O(n).
+    2. topKFrequentQuickSelect: quickselect on unique values by frequency.
+       Time: O(n) avg, Space: O(n).
 """
-
 import heapq
 import random
 from collections import defaultdict
@@ -80,8 +89,8 @@ def topKFrequentQuickSelect(nums: List[int], k: int) -> List[int]:
 
 
 if __name__ == "__main__":
-    nums1 = [1, 1, 1, 2, 2, 3]
-    res = topKFrequentQuickSelect(nums1, 2)
-    for i in res:
-        print(i)
-    # nums2 = [1]
+    assert sorted(topKFrequent([1, 1, 1, 2, 2, 3], 2)) == [1, 2]
+    assert sorted(topKFrequentQuickSelect([1, 1, 1, 2, 2, 3], 2)) == [1, 2]
+    assert topKFrequent([1], 1) == [1]
+    assert topKFrequentQuickSelect([1], 1) == [1]
+    print("All tests passed.")

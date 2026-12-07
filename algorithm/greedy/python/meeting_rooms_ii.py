@@ -1,17 +1,24 @@
 """
-Meeting Rooms II
+LeetCode 253: Meeting Rooms II
 https://leetcode.com/problems/meeting-rooms-ii/
 
 Given an array of meeting time intervals intervals where
 intervals[i] = [start_i, end_i], return the minimum number of
 conference rooms required.
 
+Ex1:
+Input: intervals = [[0,30],[5,10],[15,20]]
+Output: 2
+
+Ex2:
+Input: intervals = [[7,10],[2,4]]
+Output: 1
+
 Approaches:
     1. Sweep line on (time, delta) events. Sort events; when times tie,
        process end (-1) before start (+1) so back-to-back meetings share
        a room. Track the running count of occupied rooms and return the
-       max seen.
-       Time: O(n log n), Space: O(n)
+       max seen. Time: O(n log n), Space: O(n).
 """
 
 from typing import List
@@ -41,8 +48,7 @@ def minMeetingRooms(intervals: List[List[int]]) -> int:
 
 
 if __name__ == "__main__":
-    intervals1 = [[0, 30], [5, 10], [15, 20]]
-    print(minMeetingRooms(intervals1))
-
-    intervals2 = [[7, 10], [2, 4]]
-    print(minMeetingRooms(intervals2))
+    assert minMeetingRooms([[0, 30], [5, 10], [15, 20]]) == 2
+    assert minMeetingRooms([[7, 10], [2, 4]]) == 1
+    assert minMeetingRooms([]) == 0
+    print("All tests passed.")

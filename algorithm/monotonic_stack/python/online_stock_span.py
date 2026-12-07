@@ -1,5 +1,15 @@
 """
-Online Stock Span (LeetCode 901).
+LeetCode 901: Online Stock Span
+https://leetcode.com/problems/online-stock-span/
+
+Design StockSpanner with next(price), which returns the span of the stock's
+price for the current day: the maximum number of consecutive days (starting
+from the current day and going backward) for which the price was less than or
+equal to today's price.
+
+Ex1:
+Input: next(100), next(80), next(60), next(70), next(60), next(75), next(85)
+Output: 1, 1, 1, 2, 1, 4, 6
 
 Approaches:
     1. StockPlanner       - Parallel arrays of prices and spans, jump backward
@@ -77,3 +87,4 @@ if __name__ == "__main__":
     assert stock_planner_with_stack.next(60) == 1
     assert stock_planner_with_stack.next(75) == 4
     assert stock_planner_with_stack.next(85) == 6
+    print("All tests passed.")

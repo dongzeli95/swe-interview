@@ -1,13 +1,21 @@
 """
-Trapping Rain Water
-https://leetcode.com/problems/trapping-rain-water
+LeetCode 42: Trapping Rain Water
+https://leetcode.com/problems/trapping-rain-water/
 
 Given n non-negative integers representing an elevation map where the width of
 each bar is 1, compute how much water it can trap after raining.
 
+Ex1:
+Input: height = [0,1,0,2,1,0,1,3,2,1,2,1]
+Output: 6
+
+Ex2:
+Input: height = [4,2,0,3,2,5]
+Output: 9
+
 Approaches:
-    1. trap   - DP with left-max / right-max prefix arrays.  Time O(n), Space O(n).
-    2. trap2  - Monotonic decreasing stack of indices.       Time O(n), Space O(n).
+    1. trap: DP with left-max / right-max prefix arrays. Time: O(n), Space: O(n).
+    2. trap2: monotonic decreasing stack of indices. Time: O(n), Space: O(n).
 """
 
 from typing import List
@@ -56,3 +64,10 @@ def trap2(height: List[int]) -> int:
                 continue
             res += (min(height[i], height[st[-1]]) - height[t]) * (i - st[-1] - 1)
     return res
+
+
+if __name__ == "__main__":
+    for f in (trap, trap2):
+        assert f([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]) == 6
+        assert f([4, 2, 0, 3, 2, 5]) == 9
+    print("All tests passed.")

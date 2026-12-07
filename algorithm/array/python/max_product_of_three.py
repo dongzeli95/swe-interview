@@ -1,23 +1,29 @@
-# https://leetcode.com/problems/maximum-product-of-three-numbers/
+"""
+LeetCode 628: Maximum Product of Three Numbers
+https://leetcode.com/problems/maximum-product-of-three-numbers/
 
-# Given an integer array nums, find three numbers whose product is maximum and return the maximum product.
-# Example 1:
-# Input: nums = [1,2,3]
-# Output: 6
+Given an integer array nums, find three numbers whose product is maximum and
+return the maximum product.
 
-# Example 2:
-# Input: nums = [1,2,3,4]
-# Output: 24
+Ex1:
+Input: nums = [1,2,3]
+Output: 6
 
-# Example 3:
-# Input: nums = [-1,-2,-3]
-# Output: -6
+Ex2:
+Input: nums = [1,2,3,4]
+Output: 24
 
-# [1, -2, -3, -2] -> 6
+Ex3:
+Input: nums = [-1,-2,-3]
+Output: -6
 
-# [-3, -2, -2, 1]
+Approaches:
+    1. Sort: max of (two smallest * largest) and (three largest).
+       Time: O(n log n), Space: O(1).
+    2. Single pass tracking two minimums and three maximums.
+       Time: O(n), Space: O(1).
+"""
 
-# Time: O(nlogn)
 def maximumProduct(nums):
     """
     :type nums: List[int]
@@ -65,15 +71,13 @@ def maximumProduct2(nums):
 
 
 
-def main():
-    assert maximumProduct([1,2,3]) == 6
-    assert maximumProduct2([1,2,3]) == 6
-    assert maximumProduct([1,2,3,4]) == 24
-    assert maximumProduct2([1,2,3,4]) == 24
-    assert maximumProduct([-1,-2,-3]) == -6
-    assert maximumProduct2([-1,-2,-3]) == -6
+if __name__ == "__main__":
+    assert maximumProduct([1, 2, 3]) == 6
+    assert maximumProduct2([1, 2, 3]) == 6
+    assert maximumProduct([1, 2, 3, 4]) == 24
+    assert maximumProduct2([1, 2, 3, 4]) == 24
+    assert maximumProduct([-1, -2, -3]) == -6
+    assert maximumProduct2([-1, -2, -3]) == -6
     assert maximumProduct([1, -2, -3, -2]) == 6
     assert maximumProduct2([1, -2, -3, -2]) == 6
-
-if __name__ == "__main__":
-    main()
+    print("All tests passed.")

@@ -1,11 +1,27 @@
 """
-Next Permutation (LeetCode 31)
+LeetCode 31: Next Permutation
 https://leetcode.com/problems/next-permutation/
 
+Rearrange nums into the lexicographically next greater permutation of numbers.
+If no such arrangement is possible, rearrange it as the lowest possible order
+(sorted ascending). The replacement must be in place with O(1) extra memory.
+
+Ex1:
+Input: nums = [1,2,3]
+Output: [1,3,2]
+
+Ex2:
+Input: nums = [3,2,1]
+Output: [1,2,3]
+
+Ex3:
+Input: nums = [1,1,5]
+Output: [1,5,1]
+
 Approaches:
-1. next_permutation: Find the rightmost decreasing suffix, swap the pivot with
-   the smallest element in the suffix greater than the pivot, then reverse the
-   suffix. Time: O(n), Space: O(1).
+    1. next_permutation: Find the rightmost decreasing suffix, swap the pivot
+       with the smallest element in the suffix greater than the pivot, then
+       reverse the suffix. Time: O(n), Space: O(1).
 """
 
 from typing import List
@@ -32,22 +48,20 @@ def next_permutation(nums: List[int]) -> None:
         right -= 1
 
 
-def _print(nums: List[int]) -> None:
-    print(" ".join(str(x) for x in nums))
-
-
 if __name__ == "__main__":
+    nums = [1, 2, 3]
+    next_permutation(nums)
+    assert nums == [1, 3, 2]
+
     nums = [3, 2, 1]
-    next_permutation(nums); _print(nums)
-    next_permutation(nums); _print(nums)
-    next_permutation(nums); _print(nums)
-    next_permutation(nums); _print(nums)
-    next_permutation(nums); _print(nums)
-    next_permutation(nums); _print(nums)
-    next_permutation(nums); _print(nums)
+    next_permutation(nums)
+    assert nums == [1, 2, 3]
 
     nums = [1, 1, 5]
-    next_permutation(nums); _print(nums)
-    next_permutation(nums); _print(nums)
-    next_permutation(nums); _print(nums)
-    next_permutation(nums); _print(nums)
+    next_permutation(nums)
+    assert nums == [1, 5, 1]
+
+    nums = [1]
+    next_permutation(nums)
+    assert nums == [1]
+    print("All tests passed.")

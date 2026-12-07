@@ -1,14 +1,25 @@
 """
 LeetCode 208: Implement Trie (Prefix Tree)
-https://leetcode.com/problems/implement-trie-prefix-tree
+https://leetcode.com/problems/implement-trie-prefix-tree/
+
+Implement the Trie class:
+    - Trie(): initializes the trie object.
+    - insert(word): inserts the string word into the trie.
+    - search(word): returns True if word is in the trie.
+    - startsWith(prefix): returns True if a previously inserted word has the
+      prefix.
+
+Ex1:
+Input: insert("apple"), search("apple"), search("app"), startsWith("app"),
+       insert("app"), search("app")
+Output: True, False, True, True
 
 Approaches:
-1. Trie with fixed-size (26) children array per node
-   - insert: Time O(n), Space O(n)
-   - search / startsWith: Time O(n), Space O(1)
-   - Total Space: O(n*k) where n = number of nodes, k = alphabet size (26)
+    1. Trie with fixed-size (26) children array per node
+       - insert: Time O(n), Space O(n)
+       - search / startsWith: Time O(n), Space O(1)
+       - Total Space: O(n*k) where n = number of nodes, k = alphabet size (26)
 """
-
 
 class TrieNode:
     def __init__(self):
@@ -61,4 +72,4 @@ if __name__ == "__main__":
     assert trie.startsWith("app") is True
     trie.insert("app")
     assert trie.search("app") is True
-    print("All assertions passed.")
+    print("All tests passed.")

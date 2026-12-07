@@ -1,14 +1,22 @@
 """
-Largest Palindromic Number
-https://leetcode.com/problems/largest-palindromic-number/description/
+LeetCode 2384: Largest Palindromic Number
+https://leetcode.com/problems/largest-palindromic-number/
 
-Given a string ``num`` of digits, return the largest palindromic integer (as a
+Given a string `num` of digits, return the largest palindromic integer (as a
 string) that can be built using a subset of those digits, with no leading
 zeroes and at least one digit used.
 
+Ex1:
+Input: num = "444947137"
+Output: "7449447"
+
+Ex2:
+Input: num = "00009"
+Output: "9"
+
 Approaches:
-    1. largestPalindromic - Digit frequency counting (greedy).
-       Time: O(n), Space: O(1) (fixed size-10 frequency array).
+    1. largestPalindromic: Digit frequency counting (greedy).
+       Time: O(n), Space: O(1) (fixed size-10 frequency array) plus output.
 """
 
 from typing import List
@@ -48,3 +56,10 @@ def largestPalindromic(num: str) -> str:
     back = back[::-1]
 
     return front + back
+
+
+if __name__ == "__main__":
+    assert largestPalindromic("444947137") == "7449447"
+    assert largestPalindromic("00009") == "9"
+    assert largestPalindromic("0000") == "0"
+    print("All tests passed.")

@@ -6,6 +6,10 @@ Given an integer array nums with possible duplicates, randomly output the
 index of a given target number. Each valid index must be returned with
 equal probability.
 
+Ex1:
+Input: nums = [1,2,3,3,3]; pick(3), pick(1)
+Output: one of 2/3/4 (each equally likely), then 0
+
 Approaches:
 1. IndexPicker (hash map of indices): __init__ O(n) time / O(n) space,
    pick O(1) time — precompute a map from value -> list of indices and
@@ -58,3 +62,14 @@ class Solution:
                 if random.randrange(count) == 0:
                     idx = i
         return idx
+
+
+if __name__ == "__main__":
+    nums = [1, 2, 3, 3, 3]
+    for picker in (IndexPicker(nums), Solution(nums)):
+        for _ in range(200):
+            assert picker.pick(3) in (2, 3, 4)
+            assert picker.pick(1) == 0
+            assert picker.pick(2) == 1
+    assert IndexPicker(nums).pick(9) == -1
+    print("All tests passed.")

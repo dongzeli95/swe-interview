@@ -1,3 +1,30 @@
+"""
+LeetCode 688: Knight Probability in Chessboard
+https://leetcode.com/problems/knight-probability-in-chessboard/
+
+On an n x n chessboard, a knight starts at (row, column) and attempts to make
+exactly k moves. Each move picks one of 8 possible knight moves uniformly at
+random (even if it leaves the board). The knight stops once it leaves the
+board or has made k moves. Return the probability that the knight remains on
+the board after it has stopped.
+
+Ex1:
+Input: n = 3, k = 2, row = 0, column = 0
+Output: 0.0625
+
+Ex2:
+Input: n = 1, k = 0, row = 0, column = 0
+Output: 1.0
+
+Approaches:
+    1. knightProbabilityBFS: naive BFS enumerating every k-step path.
+       Time: O(8^k), Space: O(8^k).
+    2. knightProbability: memoized DFS (top-down DP) over (x, y, steps).
+       Time: O(n^2 * k), Space: O(n^2 * k).
+    3. knightProbabilityIterative: roll a probability grid forward k steps.
+       Time: O(k * n^2), Space: O(n^2).
+"""
+
 from collections import deque
 
 board = {}
@@ -129,8 +156,8 @@ def knightProbabilityIterative(n, k, row, column):
 
     return sum(sum(row) for row in current)
 
-def main():
-    # print(knightProbability(3, 2, 0, 0))
+
+if __name__ == "__main__":
     assert knightProbability(3, 2, 0, 0) == 0.0625
     assert knightProbability(3, 1, 0, 0) == 0.25
     assert knightProbability(1, 0, 0, 0) == 1.0
@@ -144,6 +171,4 @@ def main():
     assert abs(knightProbabilityIterative(3, 2, 0, 0) - 0.0625) < 1e-9
     assert abs(knightProbabilityIterative(3, 1, 0, 0) - 0.25) < 1e-9
     assert abs(knightProbabilityIterative(1, 0, 0, 0) - 1.0) < 1e-9
-
-if __name__ == "__main__":
-    main()
+    print("All tests passed.")

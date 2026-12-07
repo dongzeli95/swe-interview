@@ -1,17 +1,26 @@
 """
 LeetCode 399: Evaluate Division
+https://leetcode.com/problems/evaluate-division/
 
-Given equations A / B = value, answer queries C / D = ?. Return -1.0 when
-unreachable or when a variable is undefined.
+Given equations Ai / Bi = values[i], answer queries Cj / Dj = ?. Return -1.0 when
+an answer cannot be determined or a variable is undefined.
+
+Ex1:
+Input: equations = [["a","b"],["b","c"]], values = [2.0,3.0],
+       queries = [["a","c"],["b","a"],["a","e"],["a","a"],["x","x"]]
+Output: [6.0,0.5,-1.0,1.0,-1.0]
+
+Ex2:
+Input: equations = [["a","b"],["b","c"],["bc","cd"]], values = [1.5,2.5,5.0],
+       queries = [["a","c"],["c","b"],["bc","cd"],["cd","bc"]]
+Output: [3.75,0.4,5.0,0.2]
 
 Approaches:
-    1. DFS on a weighted graph.
-       Build a bidirectional graph where edge (A -> B) carries weight A/B and
-       edge (B -> A) carries weight 1/(A/B). For each query, DFS from the
-       source until we reach the destination, multiplying edge weights along
-       the way. A per-query visited set avoids cycles.
-       Time:  O(M * N) where M = number of queries, N = number of equations.
-       Space: O(N) for the graph and visited set.
+    1. DFS on a weighted graph: build a bidirectional graph where edge (A -> B)
+       carries weight A/B and edge (B -> A) carries 1/(A/B). For each query, DFS
+       from the source until the destination is reached, multiplying edge weights
+       along the way; a per-query visited set avoids cycles.
+       Time: O(M * N) (M queries, N equations), Space: O(N).
 """
 
 from collections import defaultdict

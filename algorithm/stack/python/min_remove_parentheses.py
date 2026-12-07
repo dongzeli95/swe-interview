@@ -1,17 +1,29 @@
 """
-Minimum Remove to Make Valid Parentheses
+LeetCode 1249: Minimum Remove to Make Valid Parentheses
 https://leetcode.com/problems/minimum-remove-to-make-valid-parentheses/
 
 Given a string s of '(', ')' and lowercase English characters, remove the
-minimum number of parentheses so that the resulting string is valid.
+minimum number of parentheses so that the resulting string is valid. Return
+any valid string.
+
+Ex1:
+Input: s = "lee(t(c)o)de)"
+Output: "lee(t(c)o)de"
+
+Ex2:
+Input: s = "a)b(c)d"
+Output: "ab(c)d"
+
+Ex3:
+Input: s = "))(("
+Output: ""
 
 Approaches:
-1. minRemoveToMakeValid: stack of indices to mark invalid parens.
-   Time O(n), Space O(n).
-2. minRemoveToMakeValidWithoutStack: two-pass counting of '(' vs ')'.
-   Time O(n), Space O(1) extra (excluding output).
+    1. minRemoveToMakeValid: stack of indices to mark invalid parens.
+       Time: O(n), Space: O(n).
+    2. minRemoveToMakeValidWithoutStack: two-pass counting of '(' vs ')'.
+       Time: O(n), Space: O(1) extra (excluding output).
 """
-
 
 def minRemoveToMakeValid(s: str) -> str:
     if not s:
@@ -60,6 +72,8 @@ def minRemoveToMakeValidWithoutStack(s: str) -> str:
 
 
 if __name__ == "__main__":
-    print(minRemoveToMakeValid("lee(t(c)o)de)"))
-    print(minRemoveToMakeValid("a)b(c)d"))
-    print(minRemoveToMakeValid("))(("))
+    for f in (minRemoveToMakeValid, minRemoveToMakeValidWithoutStack):
+        assert f("lee(t(c)o)de)") == "lee(t(c)o)de"
+        assert f("a)b(c)d") == "ab(c)d"
+        assert f("))((") == ""
+    print("All tests passed.")

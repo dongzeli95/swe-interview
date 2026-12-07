@@ -1,20 +1,27 @@
 """
-Delete and Earn
+LeetCode 740: Delete and Earn
 https://leetcode.com/problems/delete-and-earn/
 
-You are given an integer array nums. You want to maximize the number of points
-you get by performing the following operation any number of times:
-Pick any nums[i] and delete it to earn nums[i] points. Afterwards, you must
-delete every element equal to nums[i] - 1 and every element equal to nums[i] + 1.
-Return the maximum points you can earn.
+You are given an integer array nums. In one operation, pick any nums[i] and
+delete it to earn nums[i] points; afterwards you must delete every element equal
+to nums[i] - 1 and every element equal to nums[i] + 1. Return the maximum number
+of points you can earn by applying the operation any number of times.
+
+Ex1:
+Input: nums = [3,4,2]
+Output: 6
+
+Ex2:
+Input: nums = [2,2,3,3,3,4]
+Output: 9
 
 Approaches:
-1. Solution.deleteAndEarn1: Brute-force DFS over the set of remaining numbers
-   with memoization keyed by a string encoding of "still available" numbers.
-   Time: exponential in the number of distinct values; Space: exponential.
-2. Solution.deleteAndEarn: Top-down DP over the value axis (0..max(nums)).
-   For each value v: choose max(sum(v) + dp(v-2), dp(v-1)).
-   Time: O(n + mx), Space: O(n + mx).
+    1. Solution.deleteAndEarn1: brute-force DFS over the set of remaining numbers
+       with memoization keyed by a string encoding of "still available" numbers.
+       Time: exponential in the number of distinct values, Space: exponential.
+    2. Solution.deleteAndEarn: top-down DP over the value axis (0..max(nums)).
+       For each value v: choose max(sum(v) + dp(v-2), dp(v-1)).
+       Time: O(n + mx), Space: O(n + mx).
 """
 
 from collections import defaultdict

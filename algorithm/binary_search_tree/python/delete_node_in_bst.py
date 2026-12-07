@@ -1,14 +1,26 @@
 """
-Delete Node in a BST — https://leetcode.com/problems/delete-node-in-a-bst
+LeetCode 450: Delete Node in a BST
+https://leetcode.com/problems/delete-node-in-a-bst/
 
 Given a root node reference of a BST and a key, delete the node with the given
 key in the BST. Return the (possibly updated) root of the BST.
 
-Approaches:
-1. Recursive delete using successor/predecessor swap
-   Time: O(H), Space: O(H)  (H = log N balanced, N unbalanced)
-"""
+Ex1:
+Input: root = [5,3,6,2,4,null,7], key = 3
+Output: [5,4,6,2,null,null,7]
 
+Ex2:
+Input: root = [5,3,6,2,4,null,7], key = 0
+Output: [5,3,6,2,4,null,7]
+
+Ex3:
+Input: root = [], key = 0
+Output: []
+
+Approaches:
+    1. Recursive delete using successor/predecessor swap.
+       Time: O(H), Space: O(H) (H = log N balanced, N unbalanced).
+"""
 
 class TreeNode:
     def __init__(self, v: int):
@@ -93,3 +105,5 @@ if __name__ == "__main__":
     root3 = None
     res3 = deleteNode(root3, 0)
     assert res3 is None
+
+    print("All tests passed.")

@@ -1,16 +1,28 @@
 """
-Detonate the Maximum Bombs
-https://leetcode.com/problems/detonate-the-maximum-bombs/description/
+LeetCode 2101: Detonate the Maximum Bombs
+https://leetcode.com/problems/detonate-the-maximum-bombs/
 
-Given a list of bombs (each with x, y, r), detonating one bomb triggers all bombs
-within its circular range, which cascade further. Return the maximum number of
-bombs that can be detonated starting from a single bomb.
+Given bombs[i] = [xi, yi, ri] (location and circular range radius), detonating a
+bomb triggers all bombs within its range, which cascade further. Return the
+maximum number of bombs that can be detonated by detonating a single bomb.
+
+Ex1:
+Input: bombs = [[2,1,3],[6,1,4]]
+Output: 2
+
+Ex2:
+Input: bombs = [[1,1,5],[10,10,5]]
+Output: 1
+
+Ex3:
+Input: bombs = [[1,2,3],[2,3,1],[3,4,2],[4,5,3],[5,6,4]]
+Output: 5
 
 Approaches:
-1. DFS from each bomb over an implicit adjacency (recompute distances on the fly).
-   Time:  O(n^3) -- n starting bombs, each DFS traverses up to n^2 edges.
-   Space: O(n) for the visited set and recursion stack
-          (O(n^2) if an explicit adjacency graph were precomputed).
+    1. DFS from each bomb over an implicit adjacency (recompute distances on the fly).
+       Time: O(n^3) -- n starting bombs, each DFS traverses up to n^2 edges.
+       Space: O(n) for the visited set and recursion stack
+       (O(n^2) if an explicit adjacency graph were precomputed).
 """
 
 from typing import List, Set
@@ -54,3 +66,10 @@ def maximumDetonation(bombs: List[List[int]]) -> int:
         res = max(res, count)
 
     return res
+
+
+if __name__ == "__main__":
+    assert maximumDetonation([[2, 1, 3], [6, 1, 4]]) == 2
+    assert maximumDetonation([[1, 1, 5], [10, 10, 5]]) == 1
+    assert maximumDetonation([[1, 2, 3], [2, 3, 1], [3, 4, 2], [4, 5, 3], [5, 6, 4]]) == 5
+    print("All tests passed.")

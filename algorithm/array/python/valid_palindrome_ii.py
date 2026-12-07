@@ -1,16 +1,27 @@
 """
-Valid Palindrome II
+LeetCode 680: Valid Palindrome II
 https://leetcode.com/problems/valid-palindrome-ii/
 
 Given a string s, return True if s can be a palindrome after deleting at most
 one character from it.
 
-Approaches:
-    1. validPalindrome (two-pointer + isValid helper) - Time: O(n), Space: O(1)
-    2. helper (recursive with modified flag, uses substring splicing) -
-       Time: O(n^2) worst case, Space: O(n) due to substring allocation
-"""
+Ex1:
+Input: s = "aba"
+Output: true
 
+Ex2:
+Input: s = "abca"
+Output: true
+
+Ex3:
+Input: s = "abc"
+Output: false
+
+Approaches:
+    1. validPalindrome (two-pointer + isValid helper). Time: O(n), Space: O(1).
+    2. helper (recursive with modified flag, uses substring splicing).
+       Time: O(n^2) worst case, Space: O(n) due to substring allocation.
+"""
 
 # Approach 1: Two-pointer with isValid helper
 # Time: O(n), Space: O(1)
@@ -64,3 +75,4 @@ if __name__ == "__main__":
     assert validPalindrome("abca")
     assert not validPalindrome("abc")
     assert validPalindrome("cbbcc")
+    print("All tests passed.")

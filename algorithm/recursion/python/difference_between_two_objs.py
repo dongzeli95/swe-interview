@@ -1,5 +1,7 @@
 """
 Difference Between Two Objects (Recursive Deep Diff)
+(LeetCode 2700: Differences Between Two Objects, 30 Days of JavaScript)
+https://leetcode.com/problems/differences-between-two-objects/
 
 Given two arbitrary JSON-like values (dicts, lists, primitives), return a
 structure describing where they differ.
@@ -12,6 +14,16 @@ Rules (mirroring the reference JS/C++ implementation):
 - Otherwise, recurse on keys present in obj1. If a key exists in obj2 too,
   compare recursively; only include the key in the result when the sub-diff
   is non-empty.
+
+Ex1:
+Input: obj1 = {"a": 1, "v": 3, "x": [], "z": [null, null, {"y": 2}]},
+       obj2 = {"a": 2, "v": 4, "x": [], "z": [null, null, {"y": 3}]}
+Output: {"a": [1, 2], "v": [3, 4], "z": {2: {"y": [2, 3]}}}
+
+Ex2:
+Input: obj1 = {"a": 5, "v": 6, "z": [1, 2, 4, [2, 5, 7]]},
+       obj2 = {"a": 5, "v": 7, "z": [1, 2, {"a": 3}, [1, 2, 7]]}
+Output: {"v": [6, 7], "z": {2: [4, {"a": 3}], 3: {0: [2, 1], 1: [5, 2]}}}
 
 Approaches:
     1. Solution.objDiff - Recursive structural diff.
@@ -62,3 +74,18 @@ class Solution:
                         return_object[idx] = sub_diff
 
         return return_object
+
+
+if __name__ == "__main__":
+    sol = Solution()
+    assert sol.objDiff({"a": 1, "b": 2}, {"a": 1, "b": 2}) == {}
+    assert sol.objDiff(
+        {"a": 1, "v": 3, "x": [], "z": [None, None, {"y": 2}]},
+        {"a": 2, "v": 4, "x": [], "z": [None, None, {"y": 3}]},
+    ) == {"a": [1, 2], "v": [3, 4], "z": {2: {"y": [2, 3]}}}
+    assert sol.objDiff(
+        {"a": 5, "v": 6, "z": [1, 2, 4, [2, 5, 7]]},
+        {"a": 5, "v": 7, "z": [1, 2, {"a": 3}, [1, 2, 7]]},
+    ) == {"v": [6, 7], "z": {2: [4, {"a": 3}], 3: {0: [2, 1], 1: [5, 2]}}}
+    assert sol.objDiff([1, 2, 3], {"a": 1}) == [[1, 2, 3], {"a": 1}]
+    print("All tests passed.")

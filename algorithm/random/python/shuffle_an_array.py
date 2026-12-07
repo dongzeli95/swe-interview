@@ -4,6 +4,12 @@ https://leetcode.com/problems/shuffle-an-array/
 
 Given an integer array nums, design an algorithm to randomly shuffle the array.
 All permutations of the array should be equally likely as a result of the shuffling.
+Implement shuffle() (returns a random shuffling) and reset() (returns the
+original array).
+
+Ex1:
+Input: nums = [1,2,3]; shuffle(), reset(), shuffle()
+Output: [3,1,2], [1,2,3], [1,3,2] (shuffles are any permutation)
 
 Approaches:
 1. Shuffle (Fisher-Yates): O(n) time, O(n) space for storing the original array.
@@ -29,3 +35,12 @@ class Shuffle:
 
     def reset(self) -> List[int]:
         return self.nums
+
+
+if __name__ == "__main__":
+    nums = [1, 2, 3, 4, 5]
+    sh = Shuffle(nums)
+    for _ in range(100):
+        assert sorted(sh.shuffle()) == [1, 2, 3, 4, 5]
+    assert sh.reset() == [1, 2, 3, 4, 5]
+    print("All tests passed.")

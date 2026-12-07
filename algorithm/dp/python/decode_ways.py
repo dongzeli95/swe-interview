@@ -1,16 +1,30 @@
 """
-Decode Ways
+LeetCode 91: Decode Ways
 https://leetcode.com/problems/decode-ways/
 
 A message containing letters from A-Z can be encoded into numbers using the
-mapping 'A' -> "1", ..., 'Z' -> "26". Given a string of digits, return the
-number of ways to decode it.
+mapping 'A' -> "1", 'B' -> "2", ..., 'Z' -> "26". To decode, digits must be
+grouped and mapped back to letters (e.g. "11106" -> "AAJF" via 1 1 10 6, or
+"KJF" via 11 10 6; the grouping 1 11 06 is invalid since "06" != "6").
+Given a string s of digits, return the number of ways to decode it.
+
+Ex1:
+Input: s = "12"
+Output: 2
+
+Ex2:
+Input: s = "226"
+Output: 3
+
+Ex3:
+Input: s = "06"
+Output: 0
 
 Approaches:
-    1. numOfDecodes                - Bottom-up DP with a length-(n+1) table.  Time O(n), Space O(n).
-    2. numOfDecodesConstantMemory  - Bottom-up DP rolling two variables.       Time O(n), Space O(1).
+    1. numOfDecodes: bottom-up DP with a length-(n+1) table. Time: O(n), Space: O(n).
+    2. numOfDecodesConstantMemory: bottom-up DP rolling two variables.
+       Time: O(n), Space: O(1).
 """
-
 
 # Time: O(n), Space: O(n)
 def numOfDecodes(s: str) -> int:
@@ -54,11 +68,9 @@ def numOfDecodesConstantMemory(s: str) -> int:
 
 
 if __name__ == "__main__":
-    # test
-    # assert numOfDecodes("12") == 2
-    # assert numOfDecodes("226") == 3
-    # assert numOfDecodes("06") == 0
+    for f in (numOfDecodes, numOfDecodesConstantMemory):
+        assert f("12") == 2
+        assert f("226") == 3
+        assert f("06") == 0
 
-    assert numOfDecodesConstantMemory("12") == 2
-    assert numOfDecodesConstantMemory("226") == 3
-    assert numOfDecodesConstantMemory("06") == 0
+    print("All tests passed.")

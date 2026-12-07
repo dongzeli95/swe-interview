@@ -1,10 +1,26 @@
 """
-Nearest Exit from Entrance in Maze
-https://leetcode.com/problems/nearest-exit-from-entrance-in-maze
+LeetCode 1926: Nearest Exit from Entrance in Maze
+https://leetcode.com/problems/nearest-exit-from-entrance-in-maze/
+
+Given an m x n maze of '.' (empty) and '+' (wall) cells and an entrance cell,
+return the number of steps in the shortest path from the entrance to the
+nearest exit (an empty border cell other than the entrance), or -1 if none.
+
+Ex1:
+Input: maze = [["+","+",".","+"],[".",".",".","+"],["+","+","+","."]], entrance = [1,2]
+Output: 1
+
+Ex2:
+Input: maze = [["+","+","+"],[".",".","."],["+","+","+"]], entrance = [1,0]
+Output: 2
+
+Ex3:
+Input: maze = [[".","+"]], entrance = [0,0]
+Output: -1
 
 Approaches:
-  1. BFS from the entrance, marking visited cells as walls in-place.
-     Time: O(m*n), Space: O(m*n)
+    1. BFS from the entrance, marking visited cells as walls in-place.
+       Time: O(m*n), Space: O(m*n).
 """
 
 from collections import deque

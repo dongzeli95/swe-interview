@@ -1,12 +1,20 @@
 """
-Max Consecutive Ones III
-https://leetcode.com/problems/max-consecutive-ones-iii
+LeetCode 1004: Max Consecutive Ones III
+https://leetcode.com/problems/max-consecutive-ones-iii/
 
 Given a binary array nums and an integer k, return the maximum number of
 consecutive 1's in the array if you can flip at most k 0's.
 
+Ex1:
+Input: nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2
+Output: 6
+
+Ex2:
+Input: nums = [0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1], k = 3
+Output: 10
+
 Approaches:
-    1. Sliding window (two pointers) -- Time O(n), Space O(1).
+    1. Sliding window (two pointers): Time: O(n), Space: O(1).
 """
 
 from typing import List
@@ -48,3 +56,4 @@ if __name__ == "__main__":
 
     nums2 = [0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1]
     assert longestOnes(nums2, 3) == 10
+    print("All tests passed.")

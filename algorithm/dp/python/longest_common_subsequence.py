@@ -1,15 +1,28 @@
 """
-Longest Common Subsequence
-https://leetcode.com/problems/longest-common-subsequence
+LeetCode 1143: Longest Common Subsequence
+https://leetcode.com/problems/longest-common-subsequence/
 
 Given two strings text1 and text2, return the length of their longest common
-subsequence. If there is no common subsequence, return 0.
+subsequence. If there is no common subsequence, return 0. A subsequence is a
+string generated from the original by deleting some characters (possibly none)
+without changing the relative order of the remaining characters.
+
+Ex1:
+Input: text1 = "abcde", text2 = "ace"
+Output: 3
+
+Ex2:
+Input: text1 = "abc", text2 = "abc"
+Output: 3
+
+Ex3:
+Input: text1 = "abc", text2 = "def"
+Output: 0
 
 Approaches:
-  1. Bottom-up 2D DP where dp[i][j] = LCS of s[:i] and t[:j].
-     Time: O(m * n), Space: O(m * n).
+    1. Bottom-up 2D DP where dp[i][j] = LCS of s[:i] and t[:j].
+       Time: O(m * n), Space: O(m * n).
 """
-
 
 def longestCommonSubsequence(s: str, t: str) -> int:
     if not s or not t:
@@ -34,3 +47,4 @@ if __name__ == "__main__":
     assert longestCommonSubsequence("abcde", "ace") == 3
     assert longestCommonSubsequence("abc", "abc") == 3
     assert longestCommonSubsequence("abc", "def") == 0
+    print("All tests passed.")

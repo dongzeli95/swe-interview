@@ -1,5 +1,5 @@
 """
-Container With Most Water
+LeetCode 11: Container With Most Water
 https://leetcode.com/problems/container-with-most-water/
 
 You are given an integer array height of length n. There are n vertical lines
@@ -8,8 +8,16 @@ Find two lines that together with the x-axis form a container, such that the
 container contains the most water. Return the maximum amount of water a
 container can store.
 
+Ex1:
+Input: height = [1,8,6,2,5,4,8,3,7]
+Output: 49
+
+Ex2:
+Input: height = [1,1]
+Output: 1
+
 Approaches:
-    1. Two pointers - Time: O(n), Space: O(1)
+    1. Two pointers: Time: O(n), Space: O(1).
 """
 
 from typing import List
@@ -40,3 +48,4 @@ if __name__ == "__main__":
 
     height = [1, 1]
     assert maxArea(height) == 1
+    print("All tests passed.")

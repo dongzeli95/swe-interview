@@ -1,5 +1,5 @@
 """
-Buildings With an Ocean View
+LeetCode 1730: Buildings With an Ocean View
 https://leetcode.com/problems/buildings-with-an-ocean-view/
 
 There are n buildings in a line. The ocean is to the right of the buildings.
@@ -7,11 +7,22 @@ A building has an ocean view if all the buildings to its right have a strictly
 smaller height. Return the indices (sorted ascending) of buildings with an
 ocean view.
 
+Ex1:
+Input: heights = [4,2,3,1]
+Output: [0,2,3]
+
+Ex2:
+Input: heights = [4,3,2,1]
+Output: [0,1,2,3]
+
+Ex3:
+Input: heights = [1,3,2,4]
+Output: [3]
+
 Approaches:
-    1. findBuildings (monotonic stack, left-to-right):
-       Walk left to right, maintaining a monotonic-decreasing stack of indices.
-       Whenever the current building is >= the top of the stack, pop; then push
-       the current index. Time O(n), Space O(n).
+    1. findBuildings (monotonic stack, left-to-right): maintain a
+       monotonic-decreasing stack of indices; pop while the current building is
+       >= the top, then push the current index. Time: O(n), Space: O(n).
 """
 
 from typing import List
@@ -33,14 +44,7 @@ def findBuildings(heights: List[int]) -> List[int]:
 
 
 if __name__ == "__main__":
-    h1 = [4, 2, 3, 1]
-    res1 = findBuildings(h1)
-    print(" ".join(str(i) for i in res1))
-
-    h2 = [4, 3, 2, 1]
-    res2 = findBuildings(h2)
-    print(" ".join(str(i) for i in res2))
-
-    h3 = [1, 3, 2, 4]
-    res3 = findBuildings(h3)
-    print(" ".join(str(i) for i in res3))
+    assert findBuildings([4, 2, 3, 1]) == [0, 2, 3]
+    assert findBuildings([4, 3, 2, 1]) == [0, 1, 2, 3]
+    assert findBuildings([1, 3, 2, 4]) == [3]
+    print("All tests passed.")

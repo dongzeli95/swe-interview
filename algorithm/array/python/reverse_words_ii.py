@@ -1,13 +1,21 @@
 """
-Reverse Words in a String II
-https://leetcode.com/problems/reverse-words-in-a-string-ii/description/
+LeetCode 186: Reverse Words in a String II
+https://leetcode.com/problems/reverse-words-in-a-string-ii/
 
-Given a character array s, reverse the order of the words in-place.
-A word is a sequence of non-space characters separated by single spaces.
+Given a character array s, reverse the order of the words in-place. A word is
+a sequence of non-space characters separated by single spaces.
+
+Ex1:
+Input: s = ["t","h","e"," ","s","k","y"," ","i","s"," ","b","l","u","e"]
+Output: ["b","l","u","e"," ","i","s"," ","s","k","y"," ","t","h","e"]
+
+Ex2:
+Input: s = ["a"]
+Output: ["a"]
 
 Approaches:
     1. reverse_words: Reverse the entire array, then reverse each word.
-       Time: O(n), Space: O(1)
+       Time: O(n), Space: O(1).
 """
 
 from typing import List
@@ -42,3 +50,14 @@ def reverse_words(s: List[str]) -> None:
         # Move 'start' and 'end' to the beginning of the next word
         end += 1
         start = end
+
+
+if __name__ == "__main__":
+    s = list("the sky is blue")
+    reverse_words(s)
+    assert "".join(s) == "blue is sky the"
+
+    s = ["a"]
+    reverse_words(s)
+    assert s == ["a"]
+    print("All tests passed.")

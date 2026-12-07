@@ -1,16 +1,24 @@
-# https://leetcode.com/problems/find-the-duplicate-number/
+"""
+LeetCode 287: Find the Duplicate Number
+https://leetcode.com/problems/find-the-duplicate-number/
 
-# Given an array of integers nums containing n + 1 integers where each integer is in the range [1, n] inclusive.
-# There is only one repeated number in nums, return this repeated number.
-# You must solve the problem without modifying the array nums and uses only constant extra space.
+Given an array of integers nums containing n + 1 integers where each integer
+is in the range [1, n] inclusive. There is only one repeated number in nums,
+return this repeated number. You must solve the problem without modifying the
+array nums and uses only constant extra space.
 
-# Ex1:
-# Input: nums = [1,3,4,2,2]
-# Output: 2
+Ex1:
+Input: nums = [1,3,4,2,2]
+Output: 2
 
-# Ex2:
-# Input: nums = [3,1,3,4,2]
-# Output: 3
+Ex2:
+Input: nums = [3,1,3,4,2]
+Output: 3
+
+Approaches:
+    1. Floyd's cycle detection (tortoise and hare) treating nums as a linked
+       list. Time: O(n), Space: O(1).
+"""
 
 class Solution:
     def findDuplicate(self, nums):
@@ -49,15 +57,7 @@ class Solution:
 # 0111
 
 
-def main():
-    # test
-    # Ex1: 2
-    nums = [1,3,4,2,2]
-    print(Solution().findDuplicate(nums))
-
-    # Ex2: 3
-    nums = [3,1,3,4,2]
-    print(Solution().findDuplicate(nums))
-
 if __name__ == "__main__":
-    main()
+    assert Solution().findDuplicate([1, 3, 4, 2, 2]) == 2
+    assert Solution().findDuplicate([3, 1, 3, 4, 2]) == 3
+    print("All tests passed.")

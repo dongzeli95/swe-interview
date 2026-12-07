@@ -1,9 +1,14 @@
-"""Move Zeros in a Binary Tree.
+"""
+Move Zeros in a Binary Tree
 
-Problem: Swap values within the tree so that every 0 is moved down into a
-subtree — after swapping, no 0 node may have any non-zero node in its subtree.
-Only values are swapped (structure is untouched), and a 0 can only be moved
-into its own subtree.
+Swap values within the tree so that every 0 is moved down into a subtree:
+after swapping, no 0 node may have any non-zero node in its subtree. Only
+values are swapped (structure is untouched), and a 0 can only be moved into
+its own subtree.
+
+Ex1:
+Input: root = [1,0,2,3,null,0,0,null,null,4,5]  (in-order: 3 0 1 4 0 5 2 0)
+Output: in-order: 0 3 1 0 4 5 2 0
 
 Approaches:
     1. Recursive top-down swap — O(n) time, O(h) space for the recursion stack.
@@ -61,9 +66,15 @@ def print_tree(root: Optional[TreeNode]) -> None:
 
 
 if __name__ == "__main__":
+    def inorder(n, out):
+        if n:
+            inorder(n.left, out)
+            out.append(n.val)
+            inorder(n.right, out)
+        return out
+
     root = TreeNode(1)
     root.left = TreeNode(0)
-    root.right = TreeNode(2)
     root.left.left = TreeNode(3)
     root.right = TreeNode(2)
     root.right.left = TreeNode(0)
@@ -71,9 +82,8 @@ if __name__ == "__main__":
     root.right.left.left = TreeNode(4)
     root.right.left.right = TreeNode(5)
 
-    print_tree(root)
-    print()
-
+    assert inorder(root, []) == [3, 0, 1, 4, 0, 5, 2, 0]
     res = swap_zero(root)
-    print_tree(res)
-    print()
+    assert inorder(res, []) == [0, 3, 1, 0, 4, 5, 2, 0]
+    assert swap_zero(None) is None
+    print("All tests passed.")

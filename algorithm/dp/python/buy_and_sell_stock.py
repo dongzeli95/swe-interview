@@ -1,34 +1,40 @@
 """
-Best Time to Buy and Sell Stock (family of problems).
+Best Time to Buy and Sell Stock (family of problems)
+https://leetcode.com/problems/best-time-to-buy-and-sell-stock/
 
-Ports algorithm/dp/cpp/buy_and_sell_stock.cpp one-to-one.
+You are given an array prices where prices[i] is the price of a given stock on
+the ith day. Maximize profit by choosing days to buy and sell; the variants
+differ in the number of allowed transactions / cooldown. For the base problem
+(single transaction), return the maximum profit, or 0 if none is possible.
+
+Ex1:
+Input: prices = [7,1,5,3,6,4]
+Output: 5
+
+Ex2:
+Input: prices = [7,6,4,3,1]
+Output: 0
 
 Approaches:
     1. max_profit
-        LeetCode 121 — Best Time to Buy and Sell Stock (single transaction).
-        Track running minimum price, update best (price - min).
-        Time: O(n), Space: O(1).
-
+       LeetCode 121 - Best Time to Buy and Sell Stock (single transaction).
+       Track running minimum price, update best (price - min).
+       Time: O(n), Space: O(1).
     2. max_profit_multiple_times
-        LeetCode 122 — Best Time to Buy and Sell Stock II (unlimited transactions).
-        Sum every positive daily delta (greedy).
-        Time: O(n), Space: O(1).
-
+       LeetCode 122 - Best Time to Buy and Sell Stock II (unlimited transactions).
+       Sum every positive daily delta (greedy). Time: O(n), Space: O(1).
     3. max_profit_with_two_trades
-        LeetCode 123 — Best Time to Buy and Sell Stock III (at most 2 transactions).
-        Roll two (cost, profit) states forward; reinvest first profit into the
-        second buy.
-        Time: O(n), Space: O(1).
-
+       LeetCode 123 - Best Time to Buy and Sell Stock III (at most 2 transactions).
+       Roll two (cost, profit) states forward; reinvest first profit into the
+       second buy. Time: O(n), Space: O(1).
     4. max_profit_with_k_trades
-        LeetCode 188 — Best Time to Buy and Sell Stock IV (at most k transactions).
-        Generalises approach 3 with k parallel (cost, profit) states.
-        Time: O(n * k), Space: O(k).
-
+       LeetCode 188 - Best Time to Buy and Sell Stock IV (at most k transactions).
+       Generalises approach 3 with k parallel (cost, profit) states.
+       Time: O(n * k), Space: O(k).
     5. max_profit_with_cd
-        LeetCode 309 — Best Time to Buy and Sell Stock with Cooldown.
-        State machine over {sold, held, reset}, one day of cooldown after a sell.
-        Time: O(n), Space: O(1).
+       LeetCode 309 - Best Time to Buy and Sell Stock with Cooldown.
+       State machine over {sold, held, reset}, one day of cooldown after a sell.
+       Time: O(n), Space: O(1).
 """
 
 from typing import List
@@ -144,4 +150,4 @@ if __name__ == "__main__":
     prices9 = [1, 2, 4]
     assert max_profit_with_cd(prices9) == 3
 
-    print("All assertions passed.")
+    print("All tests passed.")

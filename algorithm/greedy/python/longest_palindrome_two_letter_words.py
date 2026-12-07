@@ -1,12 +1,27 @@
 """
-Longest Palindrome by Concatenating Two Letter Words
+LeetCode 2131: Longest Palindrome by Concatenating Two Letter Words
 https://leetcode.com/problems/longest-palindrome-by-concatenating-two-letter-words/
 
+Given an array of strings `words` where each word has exactly two lowercase
+letters, select some elements and concatenate them in any order to form a
+palindrome. Return the length of the longest palindrome, or 0 if none.
+
+Ex1:
+Input: words = ["lc","cl","gg"]
+Output: 6
+
+Ex2:
+Input: words = ["ab","ty","yt","lc","cl","ab"]
+Output: 8
+
+Ex3:
+Input: words = ["cc","ll","xx"]
+Output: 2
+
 Approaches:
-    1. Hash map pairing (reversed + identical counts) - Time: O(n), Space: O(n)
-       Intuition: We need to find pairs of words to put on either side of the
-       string. We can also put a single pair of identical words (e.g. "gg") in
-       the middle of the palindrome string.
+    1. Hash map pairing (reversed + identical counts). Pair each word with its
+       reverse for the two sides; one leftover identical word (e.g. "gg") can
+       go in the middle. Time: O(n), Space: O(n).
 """
 
 from collections import defaultdict
@@ -47,3 +62,10 @@ def longestPalindrome(words: List[str]) -> int:
 
     res += mx * 2
     return res
+
+
+if __name__ == "__main__":
+    assert longestPalindrome(["lc", "cl", "gg"]) == 6
+    assert longestPalindrome(["ab", "ty", "yt", "lc", "cl", "ab"]) == 8
+    assert longestPalindrome(["cc", "ll", "xx"]) == 2
+    print("All tests passed.")

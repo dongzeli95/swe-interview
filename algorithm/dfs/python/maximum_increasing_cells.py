@@ -1,17 +1,30 @@
 """
-Maximum Strictly Increasing Cells in a Matrix
-LeetCode: https://leetcode.com/problems/maximum-strictly-increasing-cells-in-a-matrix/
+LeetCode 2713: Maximum Strictly Increasing Cells in a Matrix
+https://leetcode.com/problems/maximum-strictly-increasing-cells-in-a-matrix/
 
-Given an m x n matrix, starting from any cell you may move to any other cell in
-the same row or column whose value is strictly greater than the current cell.
-Return the maximum number of cells you can visit.
+Given an m x n integer matrix mat, you can select any cell as the starting cell.
+From a cell you may move to any other cell in the same row or column, but only
+if its value is strictly greater than the current cell. Return the maximum number
+of cells that can be visited starting from some cell.
+
+Ex1:
+Input: mat = [[3,1],[3,4]]
+Output: 2
+
+Ex2:
+Input: mat = [[1,1],[1,1]]
+Output: 1
+
+Ex3:
+Input: mat = [[3,1,6],[-9,5,7]]
+Output: 4
 
 Approaches:
-  1. Solution: DFS with memoization. For each row and column, keep a list of
-     (x, y, value) triples sorted by value. From cell (x, y), use bisect to
-     jump to the first strictly-greater candidate in its row / column and
-     recurse. Memoize the best length starting at each cell.
-     Time: roughly O(m*n*(m+n)) worst case, Space: O(m*n).
+    1. DFS with memoization: for each row and column, keep a list of
+       (x, y, value) triples sorted by value. From cell (x, y), use bisect to
+       jump to the first strictly-greater candidate in its row / column and
+       recurse. Memoize the best length starting at each cell.
+       Time: roughly O(m*n*(m+n)) worst case, Space: O(m*n).
 """
 
 from bisect import bisect_right
@@ -107,3 +120,10 @@ class Solution:
         print("row")
         for x, y, v in row:
             print(f"x: {x} y: {y} v: {v}")
+
+
+if __name__ == "__main__":
+    assert Solution().maxIncreasingCells([[3, 1], [3, 4]]) == 2
+    assert Solution().maxIncreasingCells([[1, 1], [1, 1]]) == 1
+    assert Solution().maxIncreasingCells([[3, 1, 6], [-9, 5, 7]]) == 4
+    print("All tests passed.")

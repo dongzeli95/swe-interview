@@ -1,18 +1,30 @@
 """
-Word Break II
+LeetCode 140: Word Break II
 https://leetcode.com/problems/word-break-ii/
 
 Given a string s and a dictionary of strings wordDict, add spaces in s to
 construct a sentence where each word is a valid dictionary word. Return all
 such possible sentences in any order. Words in the dictionary may be reused.
 
+Ex1:
+Input: s = "catsanddog", wordDict = ["cat","cats","and","sand","dog"]
+Output: ["cats and dog","cat sand dog"]
+
+Ex2:
+Input: s = "pineapplepenapple", wordDict = ["apple","pen","applepen","pine","pineapple"]
+Output: ["pine apple pen apple","pineapple pen apple","pine applepen apple"]
+
+Ex3:
+Input: s = "catsandog", wordDict = ["cats","dog","sand","and","cat"]
+Output: []
+
 Approaches:
-  1. wordBreak2: DFS with memoization on start index.
-     Time:  O(n^3) with memo (n^2 substrings, O(n) copy per result list).
-     Space: O(n) stack, O(n^3) heap for cached lists.
-  2. wordBreak: Plain DFS/backtracking collecting all splits, then joining.
-     Time:  O(2^n) worst case without memoization.
-     Space: O(n) stack + output size.
+    1. wordBreak2: DFS with memoization on start index.
+       Time: O(n^3) with memo (n^2 substrings, O(n) copy per result list).
+       Space: O(n) stack, O(n^3) heap for cached lists.
+    2. wordBreak: Plain DFS/backtracking collecting all splits, then joining.
+       Time: O(2^n) worst case without memoization.
+       Space: O(n) stack + output size.
 """
 
 from typing import Dict, List, Set
@@ -94,17 +106,17 @@ def wordBreak(s: str, dict_words: List[str]) -> List[str]:
 if __name__ == "__main__":
     dict1 = ["cat", "cats", "and", "sand", "dog"]
     res1 = ["cats and dog", "cat sand dog"]
-    output1 = wordBreak2("catsanddog", dict1)
-    for i in output1:
-        print(i)
-    # assert wordBreak("catsanddog", dict1) == res1
+    assert sorted(wordBreak2("catsanddog", dict1)) == sorted(res1)
+    assert sorted(wordBreak("catsanddog", dict1)) == sorted(res1)
 
     dict2 = ["apple", "pen", "applepen", "pine", "pineapple"]
     res2 = ["pine apple pen apple", "pineapple pen apple", "pine applepen apple"]
-    output2 = wordBreak2("pineapplepenapple", dict2)
-    for i in output2:
-        print(i)
+    assert sorted(wordBreak2("pineapplepenapple", dict2)) == sorted(res2)
+    assert sorted(wordBreak("pineapplepenapple", dict2)) == sorted(res2)
 
     dict3 = ["cats", "dog", "sand", "and", "cat"]
     res3: List[str] = []
     assert wordBreak2("catsandog", dict3) == res3
+    assert wordBreak("catsandog", dict3) == res3
+
+    print("All tests passed.")

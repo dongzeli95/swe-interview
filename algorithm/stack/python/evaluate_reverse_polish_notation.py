@@ -1,39 +1,31 @@
-# https://leetcode.com/problems/evaluate-reverse-polish-notation/
+"""
+LeetCode 150: Evaluate Reverse Polish Notation
+https://leetcode.com/problems/evaluate-reverse-polish-notation/
 
-# You are given an array of strings tokens that represents an arithmetic expression in a Reverse Polish Notation.
+You are given an array of strings tokens that represents an arithmetic
+expression in Reverse Polish Notation. Evaluate the expression and return an
+integer. Valid operators are '+', '-', '*', '/'. Each operand may be an
+integer or another expression. Division truncates toward zero; there is no
+division by zero; all intermediate values fit in 32 bits.
 
-# Evaluate the expression. Return an integer that represents the value of the expression.
+Ex1:
+Input: tokens = ["2","1","+","3","*"]
+Output: 9
+Explanation: ((2 + 1) * 3) = 9
 
-# Note that:
+Ex2:
+Input: tokens = ["4","13","5","/","+"]
+Output: 6
+Explanation: (4 + (13 / 5)) = 6
 
-# The valid operators are '+', '-', '*', and '/'.
-# Each operand may be an integer or another expression.
-# The division between two integers always truncates toward zero.
-# There will not be any division by zero.
-# The input represents a valid arithmetic expression in a reverse polish notation.
-# The answer and all the intermediate calculations can be represented in a 32-bit integer.
+Ex3:
+Input: tokens = ["10","6","9","3","+","-11","*","/","*","17","+","5","+"]
+Output: 22
 
-
-# Ex1:
-# Input: tokens = ["2","1","+","3","*"]
-# Output: 9
-# Explanation: ((2 + 1) * 3) = 9
-
-# Ex2:
-# Input: tokens = ["4","13","5","/","+"]
-# Output: 6
-# Explanation: (4 + (13 / 5)) = 6
-
-# Ex3:
-# Input: tokens = ["10","6","9","3","+","-11","*","/","*","17","+","5","+"]
-# Output: 22
-# Explanation: ((10 * (6 / ((9 + 3) * -11))) + 17) + 5
-# = ((10 * (6 / (12 * -11))) + 17) + 5
-# = ((10 * (6 / -132)) + 17) + 5
-# = ((10 * 0) + 17) + 5
-# = (0 + 17) + 5
-# = 17 + 5
-# = 22
+Approaches:
+    1. evalRPN: Stack of operands; apply each operator to the top two.
+       Time: O(n), Space: O(n).
+"""
 
 from collections import deque
 
@@ -62,18 +54,10 @@ def evalRPN(tokens):
             st.append(int(n1/n2))
 
     return st.pop()
-        
 
-
-def main():
-    tokens = ["2","1","+","3","*"]
-    assert evalRPN(tokens) == 9
-
-    tokens = ["4","13","5","/","+"]
-    assert evalRPN(tokens) == 6
-
-    tokens = ["10","6","9","3","+","-11","*","/","*","17","+","5","+"]
-    assert evalRPN(tokens) == 22
 
 if __name__ == "__main__":
-    main()
+    assert evalRPN(["2", "1", "+", "3", "*"]) == 9
+    assert evalRPN(["4", "13", "5", "/", "+"]) == 6
+    assert evalRPN(["10", "6", "9", "3", "+", "-11", "*", "/", "*", "17", "+", "5", "+"]) == 22
+    print("All tests passed.")

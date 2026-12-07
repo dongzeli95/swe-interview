@@ -1,15 +1,25 @@
 """
-Similar String Groups (LeetCode 839)
-https://leetcode.com/problems/similar-string-groups/description/
+LeetCode 839: Similar Strings Groups
+https://leetcode.com/problems/similar-string-groups/
 
-Two strings X and Y are similar if they are identical, or can be made equal by
-swapping two letters (at distinct positions) in X. Given a list of anagrams,
-count the number of connected groups formed by the similarity relation.
+Two strings X and Y are similar if they are identical, or we can make them equal
+by swapping two letters (at distinct positions) in X. For example "tars" and
+"rats" are similar, but "star" is not similar to "tars". Given a list of strings
+where every string is an anagram of every other, return the number of connected
+groups formed by the similarity relation (similar to at least one other member).
+
+Ex1:
+Input: strs = ["tars","rats","arts","star"]
+Output: 2
+
+Ex2:
+Input: strs = ["omv","ovm"]
+Output: 1
 
 Approaches:
-  1. DFS over strings, visited set tracks seen strings.
-     Time:  O(n^2 * m) — n^2 pairs, m string length for similarity check.
-     Space: O(n) for recursion depth and visited set.
+    1. DFS over strings, a visited set tracks seen strings.
+       Time: O(n^2 * m) -- n^2 pairs, m string length for similarity check.
+       Space: O(n) for recursion depth and visited set.
 """
 
 from typing import List
@@ -69,3 +79,9 @@ def numSimilarGroups(A: List[str]) -> int:
         res += 1
         helper(A, s, visited)
     return res
+
+
+if __name__ == "__main__":
+    assert numSimilarGroups(["tars", "rats", "arts", "star"]) == 2
+    assert numSimilarGroups(["omv", "ovm"]) == 1
+    print("All tests passed.")

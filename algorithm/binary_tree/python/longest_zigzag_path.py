@@ -1,6 +1,19 @@
 """
-Longest ZigZag Path in a Binary Tree
-https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree
+LeetCode 1372: Longest ZigZag Path in a Binary Tree
+https://leetcode.com/problems/longest-zigzag-path-in-a-binary-tree/
+
+You are given the root of a binary tree. A ZigZag path: choose any node and a
+direction (left or right); move to the child in that direction; then switch
+direction (right to left or left to right) and repeat. The ZigZag length is the
+number of nodes visited minus 1. Return the longest ZigZag path in the tree.
+
+Ex1:
+Input: root = [1,null,1,1,1,null,null,1,1,null,1,null,null,null,1]
+Output: 3
+
+Ex2:
+Input: root = [1,1,1,null,1,null,null,1,1,null,1]
+Output: 4
 
 Approaches:
 1. DFS returning (left_zigzag, right_zigzag) per node; track global max.
@@ -85,3 +98,4 @@ if __name__ == "__main__":
     n13.right = n15
 
     assert longestZigZag(n9) == 4
+    print("All tests passed.")

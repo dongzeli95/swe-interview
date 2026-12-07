@@ -9,9 +9,20 @@ Rules:
     - multiple consecutive '/' are treated as a single '/'
     - anything else (including '...') is a valid file/directory name.
 
+Ex1:
+Input: path = "/home/"
+Output: "/home"
+
+Ex2:
+Input: path = "/../"
+Output: "/"
+
+Ex3:
+Input: path = "/home//foo/"
+Output: "/home/foo"
+
 Approaches:
-    1. simplifyPath: Split path by '/' and use a stack.
-       Time: O(n), Space: O(n)
+    1. simplifyPath: Split path by '/' and use a stack. Time: O(n), Space: O(n).
 """
 
 from typing import List
@@ -36,11 +47,8 @@ def simplifyPath(path: str) -> str:
 
 
 if __name__ == "__main__":
-    res = simplifyPath("/home/")
-    print(res)
-
-    res = simplifyPath("/../")
-    print(res)
-
-    res = simplifyPath("/home//foo/")
-    print(res)
+    assert simplifyPath("/home/") == "/home"
+    assert simplifyPath("/../") == "/"
+    assert simplifyPath("/home//foo/") == "/home/foo"
+    assert simplifyPath("/a/./b/../../c/") == "/c"
+    print("All tests passed.")

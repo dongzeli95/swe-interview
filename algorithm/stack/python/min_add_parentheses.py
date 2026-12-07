@@ -1,12 +1,24 @@
 """
-Minimum Add to Make Parentheses Valid
+LeetCode 921: Minimum Add to Make Parentheses Valid
 https://leetcode.com/problems/minimum-add-to-make-parentheses-valid/
 
-Approaches:
-    1. minAddToMakeValid  - Stack-based scan. Time: O(N), Space: O(N).
-    2. minAddToMakeValid2 - Two counters (left/right) without a stack. Time: O(N), Space: O(1).
-"""
+A parentheses string is valid if it is empty, or can be written as AB (A and B
+valid), or (A) where A is valid. Given a parentheses string s, in one move you
+can insert a parenthesis at any position. Return the minimum number of moves
+required to make s valid.
 
+Ex1:
+Input: s = "())"
+Output: 1
+
+Ex2:
+Input: s = "((("
+Output: 3
+
+Approaches:
+    1. minAddToMakeValid: Stack-based scan. Time: O(N), Space: O(N).
+    2. minAddToMakeValid2: Two counters (left/right) without a stack. Time: O(N), Space: O(1).
+"""
 
 # Time: O(N), Space: O(N)
 def minAddToMakeValid(s: str) -> int:
@@ -45,7 +57,9 @@ def minAddToMakeValid2(s: str) -> int:
 
 
 if __name__ == "__main__":
-    print(minAddToMakeValid2("()"))       # 0
-    print(minAddToMakeValid2("())"))      # 1
-    print(minAddToMakeValid2("((("))      # 3
-    print(minAddToMakeValid2(")))((("))   # 6
+    for f in (minAddToMakeValid, minAddToMakeValid2):
+        assert f("()") == 0
+        assert f("())") == 1
+        assert f("(((") == 3
+        assert f(")))(((") == 6
+    print("All tests passed.")

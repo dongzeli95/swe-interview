@@ -1,11 +1,19 @@
 """
-Is Subsequence
-https://leetcode.com/problems/is-subsequence
+LeetCode 392: Is Subsequence
+https://leetcode.com/problems/is-subsequence/
 
 Given two strings s and t, return True if s is a subsequence of t, or False otherwise.
 
+Ex1:
+Input: s = "abc", t = "ahbgdc"
+Output: true
+
+Ex2:
+Input: s = "axc", t = "ahbgdc"
+Output: false
+
 Approaches:
-1. Two pointers - Time: O(n), Space: O(1) where n = min(len(s), len(t))
+    1. Two pointers: Time: O(n), Space: O(1) where n = min(len(s), len(t)).
 """
 
 
@@ -30,3 +38,4 @@ def isSubsequence(s: str, t: str) -> bool:
 if __name__ == "__main__":
     assert isSubsequence("abc", "ahbgdc") is True
     assert isSubsequence("axc", "ahbgdc") is False
+    print("All tests passed.")

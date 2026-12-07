@@ -1,11 +1,19 @@
 """
-Binary Tree Maximum Path Sum
+LeetCode 124: Binary Tree Maximum Path Sum
 https://leetcode.com/problems/binary-tree-maximum-path-sum/
 
 A path in a binary tree is a sequence of nodes where each pair of adjacent nodes
 has an edge connecting them. A node can only appear in the sequence at most once.
 The path does not need to pass through the root. Return the maximum path sum of
 any non-empty path.
+
+Ex1:
+Input: root = [1,2,3]
+Output: 6
+
+Ex2:
+Input: root = [-10,9,20,null,null,15,7]
+Output: 42
 
 Approaches:
 1. maxPathSum:  Post-order DFS tracking a running max via an outer variable.
@@ -103,13 +111,21 @@ def maxPathSum2(root: Optional[TreeNode]) -> Tuple[List[int], int]:
 
 
 if __name__ == "__main__":
-    # root = [-10, 9, 20, null, null, 15, 7]
-    root = TreeNode(-10)
-    root.left = TreeNode(9)
-    root.right = TreeNode(20)
-    root.right.left = TreeNode(15)
-    root.right.right = TreeNode(7)
+    def build(vals):
+        nodes = [None if v is None else TreeNode(v) for v in vals]
+        kids = iter(nodes[1:])
+        for n in nodes:
+            if n is None:
+                continue
+            n.left = next(kids, None)
+            n.right = next(kids, None)
+        return nodes[0] if nodes else None
 
-    path, maxSum = maxPathSum2(root)
-    print(f"Max Path Sum: {maxSum}")
-    print("Path: " + " ".join(str(v) for v in path))
+    assert maxPathSum(build([1, 2, 3])) == 6
+    assert maxPathSum(build([-10, 9, 20, None, None, 15, 7])) == 42
+    assert maxPathSum(build([-3])) == -3
+
+    path, max_sum = maxPathSum2(build([-10, 9, 20, None, None, 15, 7]))
+    assert max_sum == 42
+    assert sorted(path) == [7, 15, 20]
+    print("All tests passed.")

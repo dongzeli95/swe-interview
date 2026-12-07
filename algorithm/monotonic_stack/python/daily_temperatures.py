@@ -1,10 +1,19 @@
 """
-Daily Temperatures — https://leetcode.com/problems/daily-temperatures
+LeetCode 739: Daily Temperatures
+https://leetcode.com/problems/daily-temperatures/
 
 Given an array of integers `temperatures` representing daily temperatures,
 return an array `answer` such that `answer[i]` is the number of days you have
 to wait after the ith day to get a warmer temperature. If there is no future
 day for which this is possible, `answer[i]` stays 0.
+
+Ex1:
+Input: temperatures = [73,74,75,71,69,72,76,73]
+Output: [1,1,4,2,1,1,0,0]
+
+Ex2:
+Input: temperatures = [30,40,50,60]
+Output: [1,1,1,0]
 
 Approaches:
     1. Monotonic decreasing stack — Time: O(n), Space: O(n).
@@ -48,3 +57,4 @@ if __name__ == "__main__":
     temp3 = [30, 60, 90]
     res3 = [1, 1, 0]
     assert dailyTemperatures(temp3) == res3
+    print("All tests passed.")

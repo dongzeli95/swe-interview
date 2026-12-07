@@ -1,4 +1,12 @@
-"""Binary Tree Iterative Traversals.
+"""
+Binary Tree Iterative Traversals
+
+Print the nodes of a binary tree in pre-order, in-order and post-order using
+explicit stacks (no recursion).
+
+Ex1:
+Input: root = [1,2,3,4,5]
+Output: pre-order 1 2 4 5 3; in-order 4 2 5 1 3; post-order 4 5 2 3 1
 
 Approaches (mirrors traversal.cpp 1-to-1):
     1. preorder_iterative  - Iterative preorder using an explicit stack. O(n) time, O(h) space.
@@ -82,6 +90,15 @@ def postorder_iterative(root: Optional[TreeNode]) -> None:
 
 
 if __name__ == "__main__":
+    import io
+    from contextlib import redirect_stdout
+
+    def run(fn, tree):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            fn(tree)
+        return buf.getvalue().split()
+
     root = TreeNode(1)
     root.left = TreeNode(2)
     root.right = TreeNode(3)
@@ -93,18 +110,9 @@ if __name__ == "__main__":
     root2.right = TreeNode(4)
     root2.right.left = TreeNode(1)
 
-    # preorder_iterative(root)
-    # print()
-    # print()
-
-    # inorder_iterative(root)  # 4 2, 5, 1, 3
-    # print()
-    # print()
-
-    # postorder_iterative(root)  # 4, 5, 2, 3, 1
-    # print()
-    # print()
-
-    postorder_iterative(root2)
-    print()
-    print()
+    assert run(preorder_iterative, root) == ["1", "2", "4", "5", "3"]
+    assert run(inorder_iterative, root) == ["4", "2", "5", "1", "3"]
+    assert run(postorder_iterative, root) == ["4", "5", "2", "3", "1"]
+    assert run(postorder_iterative, root2) == ["2", "1", "4", "3"]
+    assert run(preorder_iterative, None) == []
+    print("All tests passed.")

@@ -1,4 +1,18 @@
-"""Keys and Rooms — https://leetcode.com/problems/keys-and-rooms
+"""
+LeetCode 841: Keys and Rooms
+https://leetcode.com/problems/keys-and-rooms/
+
+There are n rooms labeled 0..n-1 and all rooms are locked except room 0. Visiting
+a room gives you a set of keys (rooms[i]), each unlocking the room with that
+number. Return true if you can visit all the rooms, or false otherwise.
+
+Ex1:
+Input: rooms = [[1],[2],[3],[]]
+Output: true
+
+Ex2:
+Input: rooms = [[1,3],[3,0,1],[2],[0]]
+Output: false
 
 Approaches:
     1. DFS with a visited set. N = number of rooms, E = number of keys.
@@ -33,3 +47,4 @@ if __name__ == "__main__":
 
     rooms2 = [[1, 3], [3, 0, 1], [2], [0]]
     assert canVisitAllRooms(rooms2) is False
+    print("All tests passed.")

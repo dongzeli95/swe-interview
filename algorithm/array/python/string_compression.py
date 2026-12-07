@@ -1,15 +1,23 @@
 """
-String Compression
-https://leetcode.com/problems/string-compression
+LeetCode 443: String Compression
+https://leetcode.com/problems/string-compression/
 
 Given an array of characters chars, compress it in place. For each group of
 consecutive repeating characters, append the character; if the group length is
 greater than 1, also append the digits of the length. Return the new length.
 
+Ex1:
+Input: chars = ["a","a","b","b","c","c","c"]
+Output: 6 (chars begins with ["a","2","b","2","c","3"])
+
+Ex2:
+Input: chars = ["a"]
+Output: 1
+
 Approaches:
-    1. Solution.compress - Two-pointer in-place scan with a helper that writes
+    1. Solution.compress: two-pointer in-place scan with a helper that writes
        the character (and multi-digit run-length) back into the array.
-       Time: O(n), Space: O(1) extra (ignoring output string conversion).
+       Time: O(n), Space: O(1) extra.
 """
 
 from typing import List
@@ -84,3 +92,5 @@ if __name__ == "__main__":
     assert chars3[1] == 'b'
     assert chars3[2] == '1'
     assert chars3[3] == '2'
+
+    print("All tests passed.")

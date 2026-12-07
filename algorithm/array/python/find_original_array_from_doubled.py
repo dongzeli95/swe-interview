@@ -1,5 +1,5 @@
 """
-Find Original Array From Doubled Array
+LeetCode 2007: Find Original Array From Doubled Array
 https://leetcode.com/problems/find-original-array-from-doubled-array/
 
 An integer array `original` is transformed into a doubled array `changed` by
@@ -7,12 +7,19 @@ appending twice the value of every element in `original`, then randomly
 shuffling the resulting array. Given `changed`, return `original` if
 `changed` is a doubled array; otherwise return an empty array.
 
+Ex1:
+Input: changed = [1,3,4,2,6,8]
+Output: [1,3,4]
+
+Ex2:
+Input: changed = [6,3,0,1]
+Output: []
+
 Approaches:
     1. Sorting + Hashmap frequency counting.
-       Time: O(n log n), Space: O(n)
+       Time: O(n log n), Space: O(n).
     2. Counting sort (frequency array indexed by value).
-       Time: O(n + k) where k is the max value in `changed`.
-       Space: O(k)
+       Time: O(n + k) where k is the max value in `changed`, Space: O(k).
 """
 
 from collections import defaultdict
@@ -88,3 +95,13 @@ def findOriginalArrayCountingSort(changed: List[int]) -> List[int]:
         num += 1
 
     return original
+
+
+if __name__ == "__main__":
+    assert sorted(findOriginalArray([1, 3, 4, 2, 6, 8])) == [1, 3, 4]
+    assert findOriginalArray([6, 3, 0, 1]) == []
+    assert findOriginalArray([1]) == []
+    assert sorted(findOriginalArrayCountingSort([1, 3, 4, 2, 6, 8])) == [1, 3, 4]
+    assert findOriginalArrayCountingSort([6, 3, 0, 1]) == []
+    assert findOriginalArrayCountingSort([1]) == []
+    print("All tests passed.")
