@@ -22,9 +22,12 @@ rm -rf "$root/_book"
 # (not the sidebar), inject the search UI into every page, then build the index.
 export PF_UI="$root/scripts/search.html"
 export LANG_UI="$root/scripts/lang.html"
+export THEME_UI="$root/scripts/theme.html"
+export THEME_HEAD="$root/scripts/theme-head.html"
 find "$root/_book" -name '*.html' -print0 | xargs -0 perl -pi -e '
-  BEGIN { local $/; open F, "<", "$ENV{PF_UI}" or die; $ui = <F>; close F; open G, "<", "$ENV{LANG_UI}" or die; $ui .= <G>; close G }
+  BEGIN { local $/; open F, "<", "$ENV{PF_UI}" or die; $ui = <F>; close F; open G, "<", "$ENV{LANG_UI}" or die; $ui .= <G>; close G; open H, "<", "$ENV{THEME_UI}" or die; $ui .= <H>; close H; open I, "<", "$ENV{THEME_HEAD}" or die; $head = <I>; close I }
   s/<section class="normal markdown-section"/<section class="normal markdown-section" data-pagefind-body/;
+  s/<\/head>/$head<\/head>/;
   s/<\/body>/$ui<\/body>/;
 ' 
 "$root/node_modules/.bin/pagefind" --site "$root/_book" --quiet

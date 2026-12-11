@@ -1,0 +1,15 @@
+<style>
+#theme-btn{position:fixed;top:10px;right:300px;z-index:50;padding:7px 12px;border:1px solid #ccc;border-radius:8px;background:#fff;color:#333;font:14px sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+</style>
+<button id="theme-btn" type="button" title="Toggle dark / light mode"></button>
+<script>
+(function(){
+  // Theme itself is applied by the <head> script; this only drives the button.
+  var btn=document.getElementById('theme-btn');
+  function cur(){return document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';}
+  function label(){btn.textContent=cur()==='dark'?'☀ Light':'🌙 Dark';}
+  btn.onclick=function(){window.__setTheme(cur()==='dark'?'light':'dark');label();};
+  new MutationObserver(label).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  label();
+})();
+</script>

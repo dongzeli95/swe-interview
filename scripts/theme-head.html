@@ -1,0 +1,81 @@
+<script>
+(function(){
+  // Runs in <head> so the right theme is set before first paint (no light flash).
+  // No saved choice => follow the OS (prefers-color-scheme), live-updating if it changes.
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  function saved(){try{var t=localStorage.getItem('theme');return t==='dark'||t==='light'?t:null;}catch(e){return null;}}
+  function set(){document.documentElement.setAttribute('data-theme',saved()||(mq.matches?'dark':'light'));}
+  set();
+  (mq.addEventListener?mq.addEventListener('change',set):mq.addListener(set));
+  window.__setTheme=function(t){try{localStorage.setItem('theme',t);}catch(e){}set();};
+})();
+</script>
+<style>
+html[data-theme=dark]{color-scheme:dark}
+html[data-theme=dark] .book,
+html[data-theme=dark] .book .book-body{background:#16181d;color:#c9d1d9}
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal{color:#c9d1d9}
+html[data-theme=dark] .book-header,
+html[data-theme=dark] .book-header h1,
+html[data-theme=dark] .book-header .btn{color:#8b949e}
+html[data-theme=dark] .book-header .btn:hover{color:#c9d1d9}
+html[data-theme=dark] .book-summary{background:#1c2026;color:#adbac7;border-right-color:rgba(255,255,255,.08)}
+html[data-theme=dark] .book-summary ul.summary li a,
+html[data-theme=dark] .book-summary ul.summary li span{color:#adbac7}
+html[data-theme=dark] .book-summary ul.summary li a:hover{color:#58a6ff}
+html[data-theme=dark] .book-summary ul.summary li.active>a{color:#58a6ff}
+html[data-theme=dark] .book-summary ul.summary li.divider{background:rgba(255,255,255,.08)}
+html[data-theme=dark] .book-summary ul.summary li.header{color:#768390}
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal h1,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal h2,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal h3,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal h4,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal h5,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal h6,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal strong{color:#e6edf3}
+html[data-theme=dark] .markdown-section a{color:#58a6ff}
+html[data-theme=dark] .markdown-section hr{background-color:#30363d}
+html[data-theme=dark] .markdown-section blockquote{color:#8b949e;border-left-color:#30363d}
+html[data-theme=dark] .markdown-section table tr{background-color:#16181d;border-top-color:#30363d}
+html[data-theme=dark] .markdown-section table tr:nth-child(2n){background-color:#1c2026}
+html[data-theme=dark] .markdown-section table td,
+html[data-theme=dark] .markdown-section table th{border-color:#30363d}
+html[data-theme=dark] .markdown-section pre,
+html[data-theme=dark] .markdown-section code{background-color:#0d1117}
+/* highlight.js tokens: same selector prefix as the plugin's light theme, so we win on specificity */
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal pre .hljs,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal code .hljs{color:#c9d1d9;background:#0d1117}
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-comment{color:#8b949e}
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-tag,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-subst,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-punctuation,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-operator{color:#c9d1d9}
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-bullet,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-variable,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-template-variable,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-selector-tag,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-name,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-deletion{color:#ff7b72}
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-symbol,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-number,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-link,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-attr,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-literal{color:#79c0ff}
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-title,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-strong{color:#d2a8ff}
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-string,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-addition,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-regexp{color:#a5d6ff}
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-keyword,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-selector-class,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-built_in,
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-type{color:#ff7b72}
+html[data-theme=dark] .book .book-body .page-wrapper .page-inner section.normal .hljs-meta{color:#79c0ff}
+/* Floating buttons + Pagefind search popup */
+html[data-theme=dark] #pf-btn,
+html[data-theme=dark] #lang-btn,
+html[data-theme=dark] #theme-btn{background:#21262d;color:#c9d1d9;border-color:#30363d}
+html[data-theme=dark] #pf-btn kbd{background:#16181d;color:#8b949e;border-color:#30363d}
+html[data-theme=dark] #pf-box{background:#16181d}
+html[data-theme=dark] #pf-box{--pagefind-ui-primary:#58a6ff;--pagefind-ui-text:#c9d1d9;--pagefind-ui-background:#16181d;--pagefind-ui-border:#30363d;--pagefind-ui-tag:#21262d}
+</style>
