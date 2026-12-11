@@ -35,7 +35,3 @@ swe-interview/
 
 - Reading the [`tracks/README.md`](./tracks/README.md) first.
 - Then the specific track's `README.md` → `roadmap.md` → `problems.md` / `resources.md`.
-
-## Deprecated: GitBook
-
-The upstream GitBook (https://dongzeli95s-organization.gitbook.io/swe-interview-handbook/) is deprecated and no longer maintained. Use the Vercel site above instead.
