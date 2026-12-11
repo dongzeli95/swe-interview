@@ -5,26 +5,34 @@
 <script>
 (function(){
   // Fenced blocks render as <pre><code class="lang-cpp|lang-python">; toggle the <pre>s on algorithm pages.
-  var blocks={cpp:[],python:[]};
-  if(location.pathname.indexOf('/algorithm/')>=0)['cpp','python'].forEach(function(l){
-    document.querySelectorAll('.markdown-section pre > code.lang-'+l).forEach(function(c){blocks[l].push(c.parentNode);});
-  });
-  var has={cpp:blocks.cpp.length>0,python:blocks.python.length>0};
-  var btn=document.getElementById('lang-btn');
-  if(!has.cpp&&!has.python)return;
+  // HonKit swaps page content in place when you click the sidebar (no reload), so this script runs only
+  // once per session: everything page-specific is re-queried in apply(), which also runs on 'page.change'.
+  var LANGS=['cpp','python'];
   var names={cpp:'C++',python:'Python'};
+  var btn=document.getElementById('lang-btn');
+  var blocks,has;
   function pref(){try{return localStorage.getItem('lang')||'cpp';}catch(e){return 'cpp';}}
-  function apply(){
-    var p=pref(),eff=has[p]?p:(has.cpp?'cpp':'python');
-    ['cpp','python'].forEach(function(l){blocks[l].forEach(function(b){b.style.display=l===eff?'':'none';});});
-    btn.textContent='Language: '+names[eff]+(eff!==p?' (only)':'');
+  function scan(){
+    blocks={cpp:[],python:[]};
+    if(location.pathname.indexOf('/algorithm/')>=0)LANGS.forEach(function(l){
+      document.querySelectorAll('.markdown-section pre > code.lang-'+l).forEach(function(c){blocks[l].push(c.parentNode);});
+    });
+    has={cpp:blocks.cpp.length>0,python:blocks.python.length>0};
   }
-  btn.style.display='block';
+  function apply(){
+    scan();
+    if(!has.cpp&&!has.python){btn.style.display='none';return;}
+    var p=pref(),eff=has[p]?p:(has.cpp?'cpp':'python');
+    LANGS.forEach(function(l){blocks[l].forEach(function(b){b.style.display=l===eff?'':'none';});});
+    btn.textContent='Language: '+names[eff]+(eff!==p?' (only)':'');
+    btn.style.display='block';
+  }
   btn.onclick=function(){
     var next=pref()==='cpp'?'python':'cpp';
     try{localStorage.setItem('lang',next);}catch(e){}
     apply();
   };
   apply();
+  if(window.gitbook&&gitbook.events)gitbook.events.on('page.change',apply);
 })();
 </script>
