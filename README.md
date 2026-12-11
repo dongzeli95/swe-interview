@@ -1,5 +1,7 @@
 # swe-interview
 
+📖 **Read online: https://swe-interview-seven.vercel.app/** (primary site, with Cmd+K search)
+
 Personal fork of https://github.com/dongzeli95/swe-interview restructured for a **three-track** interview prep:
 
 1. [**SWE Senior/Staff**](./tracks/swe-senior-staff/) — FAANG-tier senior/staff SWE loops.
@@ -34,6 +36,6 @@ swe-interview/
 - Reading the [`tracks/README.md`](./tracks/README.md) first.
 - Then the specific track's `README.md` → `roadmap.md` → `problems.md` / `resources.md`.
 
-## From the upstream repo
+## Deprecated: GitBook
 
-Upstream also has a GitBook: https://dongzeli95s-organization.gitbook.io/swe-interview-handbook/ — good for quick reference on the underlying problem set. The SUMMARY.md still drives that book; it was updated to reflect the new folder layout.
+The upstream GitBook (https://dongzeli95s-organization.gitbook.io/swe-interview-handbook/) is deprecated and no longer maintained. Use the Vercel site above instead.
