@@ -273,7 +273,7 @@
   * [TODO](company-tags/applovin/todo.md)
   * [Java Basic Questions](company-tags/applovin/java-basic-questions.md)
 * [Zip](company-tags/ziphq/README.md)
-  * [Purchase Request Intake](company-tags/ziphq/purchase_intake.md)
+  * [Purchase Request Intake](company-tags/ziphq/md/purchase_intake.md)
 * [Google](company-tags/google/README.md)
   * [Huffman Tree](company-tags/google/md/huffman_tree.md)
   * [Unique Elements](company-tags/google/md/unique_elements.md)
