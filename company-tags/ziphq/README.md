@@ -6,9 +6,7 @@ Zip is a procurement / intake-to-pay platform, so the practical coding round is 
 
 | Problem | Parts | Files |
 |---|---|---|
-| **Purchase Request Intake** | Part 1: sliding warning windows. Part 2: replay under a changed alert level | [`purchase_intake.md`](./purchase_intake.md), [`purchase_intake.py`](./purchase_intake.py), [`purchase_intake_test.py`](./purchase_intake_test.py) |
-
-Run tests: `cd company-tags/ziphq && python purchase_intake_test.py`
+| **Purchase Request Intake** | Part 1: sliding warning windows. Part 2: replay under a changed alert level | [`md/purchase_intake.md`](./md/purchase_intake.md) (problem, solution, tests, complexity) |
 
 ## Interview strategy
 
